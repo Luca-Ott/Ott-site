@@ -30,6 +30,8 @@ STATIC_ROUTES = [
     ("/investor-inquiry", "0.7", "monthly"),
     ("/blog", "0.9", "daily"),
     ("/resources", "0.7", "monthly"),
+    ("/cookie-policy", "0.3", "yearly"),
+    ("/privacy-policy", "0.3", "yearly"),
 ]
 
 

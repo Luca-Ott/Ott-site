@@ -47,6 +47,13 @@ const cookiePolicyUrl = `${origin}/cookie-policy`;
 assert.ok(pages.has(cookiePolicyUrl), 'Cookie Policy missing from sitemap/export');
 assert.ok(links.get(homeUrl).includes(cookiePolicyUrl), 'Cookie Policy must be reachable without JavaScript');
 assert.ok(pages.get(cookiePolicyUrl).includes('ott.cookie-consent.v1'), 'Policy must document the actual preference storage');
+const privacyPolicyUrl = `${origin}/privacy-policy`;
+assert.ok(pages.has(privacyPolicyUrl), 'Privacy Policy missing from sitemap/export');
+assert.ok(links.get(privacyPolicyUrl).includes('mailto:Info@ott4future.com'), 'Missing privacy contact');
+for (const [url, html] of pages) {
+  const menu = html.match(/<nav\b[^>]*aria-label="Privacy and cookies"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(menu?.includes('href="/privacy-policy"') && menu.includes('href="/cookie-policy"') && menu.includes('Cookie settings'), `Missing privacy navigation: ${url}`);
+}
 const homeSchemas = [...home.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 const websites = homeSchemas.filter((schema) => schema['@type'] === 'WebSite');
 const organizations = homeSchemas.filter((schema) => schema['@type'] === 'Organization');
@@ -91,7 +98,7 @@ for (const summary of articles) {
   assert.ok(links.get(`${origin}/blog`).includes(url), `Article not linked from blog: ${url}`);
 }
 
-for (const pathname of ['careers', 'special-projects', 'software-design', 'ai-act-compliance', 'blog']) {
+for (const pathname of ['privacy-policy', 'cookie-policy', 'careers', 'special-projects', 'software-design', 'ai-act-compliance', 'blog']) {
   assert.equal([...pages.get(`${origin}/${pathname}`).matchAll(/<h1\b/g)].length, 1, `Missing/duplicate page H1: ${pathname}`);
 }
 

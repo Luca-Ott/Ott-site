@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, KeyboardAvoidingView, Platform, Alert, useWindowDimensions } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, KeyboardAvoidingView, Platform, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import Head from 'expo-router/head';
 
+import useViewportWidth from '../src/hooks/useViewportWidth';
+import FormPrivacyLink from '../src/components/FormPrivacyLink';
 import PageShell from '../src/components/PageShell';
 import GlassCard from '../src/components/GlassCard';
 import GradientText from '../src/components/GradientText';
@@ -12,8 +13,7 @@ import { colors, radii, space } from '../src/theme/tokens';
 
 export default function InvestorInquiryScreen() {
   const router = useRouter();
-  const dims = useWindowDimensions();
-  const width = dims.width || 1200;
+  const width = useViewportWidth();
   const isDesktop = width >= 900;
 
   const [companyName, setCompanyName] = useState('');
@@ -49,7 +49,7 @@ export default function InvestorInquiryScreen() {
         const data = await res.json().catch(() => ({}));
         showAlert('Error', data.error || data.errors?.[0]?.message || 'Failed to submit form');
       }
-    } catch (e) {
+    } catch {
       showAlert('Error', 'Network error. Please try again.');
     } finally {
       setLoading(false);
@@ -126,6 +126,7 @@ export default function InvestorInquiryScreen() {
               <Text style={styles.label}>Message</Text>
               <TextInput value={message} onChangeText={setMessage} placeholder="Tell us about your interest in our projects…" placeholderTextColor={colors.textDim} multiline numberOfLines={6} style={[styles.input, styles.textarea]} />
             </View>
+            <FormPrivacyLink />
             <TouchableOpacity style={[styles.submitBtn, loading && styles.submitBtnDisabled]} onPress={handleSubmit} disabled={loading}>
               {loading ? <ActivityIndicator color="#fff" /> : <><Text style={styles.submitBtnText}>Submit inquiry</Text><Ionicons name="arrow-forward" size={16} color="#fff" /></>}
             </TouchableOpacity>
@@ -158,7 +159,7 @@ const styles = StyleSheet.create({
   benefitIcon: { width: 28, height: 28, borderRadius: 8, backgroundColor: 'rgba(34,211,238,0.12)', alignItems: 'center', justifyContent: 'center' },
   benefitText: { flex: 1, color: colors.textMuted, fontSize: 13.5, lineHeight: 21 },
 
-  formCard: { flex: 2, gap: 14, padding: 32 },
+  formCard: { backgroundColor: 'rgba(11,24,50,0.85)', flex: 2, gap: 14, padding: 32 },
   formCardMobile: { padding: 24 },
   formTitle: { color: colors.text, fontSize: 22, fontWeight: '800', marginBottom: 4 },
   row: { flexDirection: 'row', gap: 12 },

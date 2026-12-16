@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, Platform, useWindowDimensions, ActivityIndicator } from 'react-native';
-import { useRouter } from 'expo-router';
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, Platform, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 
+import useViewportWidth from '../src/hooks/useViewportWidth';
+import FormPrivacyLink from '../src/components/FormPrivacyLink';
 import PageShell from '../src/components/PageShell';
 import GlassCard from '../src/components/GlassCard';
 import GradientText from '../src/components/GradientText';
@@ -51,9 +52,7 @@ const RESOURCES = [
 ];
 
 export default function ResourcesScreen() {
-  const router = useRouter();
-  const dims = useWindowDimensions();
-  const width = dims.width || 1200;
+  const width = useViewportWidth();
   const isDesktop = width >= 900;
 
   const [email, setEmail] = useState('');
@@ -76,7 +75,7 @@ export default function ResourcesScreen() {
       });
       if (res.ok) setSentFor(resId);
       else if (typeof window !== 'undefined') window.alert('Could not register your request. Please try again.');
-    } catch (e) {
+    } catch {
       if (typeof window !== 'undefined') window.alert('Network error. Please try again.');
     } finally {
       setLoading(false);
@@ -135,9 +134,10 @@ export default function ResourcesScreen() {
             />
             <View style={styles.emailHint}>
               <Ionicons name="lock-closed-outline" size={14} color={colors.textMuted} />
-              <Text style={styles.emailHintText}>We never share your email. One-click unsubscribe.</Text>
+              <Text style={styles.emailHintText}>We use your email to send the resource you select.</Text>
             </View>
           </View>
+          <FormPrivacyLink />
         </GlassCard>
       </View>
 
@@ -196,22 +196,22 @@ const styles = StyleSheet.create({
   eyebrow: { color: colors.cyan, fontSize: 12, fontWeight: '800', letterSpacing: 2, marginBottom: 14 },
   title: { color: colors.text, fontSize: 56, lineHeight: 64, fontWeight: '900', letterSpacing: -1.5 },
   titleMobile: { fontSize: 36, lineHeight: 42, letterSpacing: -0.8 },
-  titleGrad: { fontSize: 56, lineHeight: 64, fontWeight: '900', letterSpacing: -1.5 } as any,
+  titleGrad: { fontWeight: '900', letterSpacing: -1.5 } as any,
   subtitle: { color: colors.textMuted, fontSize: 17, lineHeight: 28, marginTop: 18, maxWidth: 820 },
 
   emailBar: { maxWidth: 1180, width: '100%', marginHorizontal: 'auto' as any, paddingHorizontal: space.lg, marginVertical: space.lg },
   emailBarMobile: {},
-  emailCard: { padding: 20, gap: 10 },
+  emailCard: { backgroundColor: 'rgba(11,24,50,0.85)', padding: 20, gap: 10 },
   emailLabel: { color: colors.textMuted, fontSize: 12, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' as any },
   emailRow: { flexDirection: 'row', gap: 14, alignItems: 'center' },
   emailInput: { flex: 1, color: colors.text, fontSize: 15, paddingHorizontal: 14, paddingVertical: Platform.OS === 'web' ? 12 : 10, borderRadius: radii.md, borderWidth: 1, borderColor: colors.border, backgroundColor: 'rgba(255,255,255,0.03)', ...(Platform.OS === 'web' ? { outlineStyle: 'none' } as any : {}) },
   emailHint: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  emailHintText: { color: colors.textMuted, fontSize: 12 },
+  emailHintText: { flexShrink: 1, color: colors.textMuted, fontSize: 12 },
 
   grid: { maxWidth: 1180, width: '100%', marginHorizontal: 'auto' as any, paddingHorizontal: space.lg, flexDirection: 'row', flexWrap: 'wrap', gap: 18 },
   gridMobile: { flexDirection: 'column' },
   card: { flex: 1, flexBasis: '48%' as any, flexGrow: 1, minWidth: 320, maxWidth: 600, borderRadius: radii.lg, overflow: 'hidden', backgroundColor: colors.bgCard, borderWidth: 1, borderColor: colors.border },
-  cardMobile: { flexBasis: 'auto' as any, maxWidth: '100%' as any },
+  cardMobile: { minWidth: 0, flexBasis: 'auto' as any, maxWidth: '100%' as any },
   cover: { height: 130, padding: 18, justifyContent: 'space-between', flexDirection: 'row', alignItems: 'flex-start' },
   coverBadge: { paddingHorizontal: 10, paddingVertical: 5, backgroundColor: 'rgba(0,0,0,0.4)', borderRadius: radii.pill, borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)' },
   coverBadgeText: { color: '#fff', fontSize: 10, fontWeight: '800', letterSpacing: 1.4 },
@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   cardTitle: { color: colors.text, fontSize: 19, fontWeight: '800', lineHeight: 26 },
   cardBody: { color: colors.textMuted, fontSize: 14, lineHeight: 22 },
   cardFooter: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
-  cardLink: { color: colors.text, fontSize: 14, fontWeight: '700' },
+  cardLink: { flexShrink: 1, color: colors.text, fontSize: 14, fontWeight: '700' },
   sentRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 
   disclaimer: { maxWidth: 1180, width: '100%', marginHorizontal: 'auto' as any, paddingHorizontal: space.lg, paddingTop: space.lg, paddingBottom: space.xxxl, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },

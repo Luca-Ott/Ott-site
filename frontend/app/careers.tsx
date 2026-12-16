@@ -10,12 +10,13 @@ import {
   Platform,
   Alert,
   Linking,
-  useWindowDimensions,
 } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 
+import useViewportWidth from '../src/hooks/useViewportWidth';
+import FormPrivacyLink from '../src/components/FormPrivacyLink';
 import PageShell from '../src/components/PageShell';
 import GlassCard from '../src/components/GlassCard';
 import GradientText from '../src/components/GradientText';
@@ -82,8 +83,7 @@ export default function CareersScreen() {
   const router = useRouter();
   const { role } = useLocalSearchParams<{ role?: string | string[] }>();
   const requestedRole = getPosition((Array.isArray(role) ? role[0] : role) || '');
-  const dims = useWindowDimensions();
-  const width = dims.width || 1200;
+  const width = useViewportWidth();
   const isDesktop = width >= 900;
   const isTablet = width >= 640;
 
@@ -182,7 +182,7 @@ export default function CareersScreen() {
         const data = await res.json().catch(() => ({}));
         showAlert('Error', data.error || data.errors?.[0]?.message || 'Failed to submit application.');
       }
-    } catch (e) {
+    } catch {
       showAlert('Error', 'Network error. Please try again.');
     } finally {
       setLoading(false);
@@ -657,6 +657,7 @@ export default function CareersScreen() {
                 </View>
               </View>
 
+              <FormPrivacyLink />
               <TouchableOpacity
                 style={[styles.submitBtn, loading && styles.submitBtnDisabled]}
                 onPress={handleSubmit}
@@ -881,6 +882,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   metaChip: {
+    maxWidth: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
@@ -892,6 +894,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   metaChipText: {
+    flexShrink: 1,
     color: colors.textMuted,
     fontSize: 11,
     fontWeight: '600',
@@ -965,7 +968,7 @@ const styles = StyleSheet.create({
   stepD: { color: colors.textMuted, fontSize: 14, lineHeight: 21 },
 
   // Apply form
-  applyCard: { padding: 32, gap: 12, overflow: 'hidden' },
+  applyCard: { backgroundColor: 'rgba(11,24,50,0.85)', padding: 32, gap: 12, overflow: 'hidden' },
   applyTitle: { color: colors.text, fontWeight: '900', marginBottom: 8 },
   applySub: {
     color: colors.textMuted,

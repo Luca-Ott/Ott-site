@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import FormPrivacyLink from './FormPrivacyLink';
 import { colors, radii } from '../theme/tokens';
 
 export default function ResetGuardReservationForm() {
@@ -72,6 +73,7 @@ export default function ResetGuardReservationForm() {
         <Text style={styles.consentText}>I agree to receive my reservation confirmation, personal discount code and ResetGuard launch-offer details by email.</Text>
       </TouchableOpacity>
       <Text style={styles.note}>We use your name, email address and platform preference to manage your reservation and launch offer. No payment details are requested.</Text>
+      <FormPrivacyLink />
       {error ? <Text role="alert" accessibilityLiveRegion="assertive" style={styles.error}>{error}</Text> : null}
       <TouchableOpacity accessibilityRole="button" onPress={submit} disabled={loading} style={[styles.submit, loading && styles.submitting]}>
         {loading ? <ActivityIndicator color="#fff" /> : <><Text style={styles.submitText}>Email my 40% discount code</Text><Ionicons name="mail-outline" size={18} color="#fff" /></>}

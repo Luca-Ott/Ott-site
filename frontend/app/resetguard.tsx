@@ -114,13 +114,13 @@ export default function ResetGuardScreen() {
 
       <View ref={reservationRef} nativeID="reserve" style={styles.reservationSection}>
         <View style={[styles.reservationCard, desktop && styles.reservationDesktop]}>
-          <View style={styles.offerCopy}>
+          <View style={[styles.offerCopy, desktop && styles.offerColumn]}>
             <Text style={styles.eyebrow}>EARLY RESERVATION · NO PAYMENT REQUIRED</Text>
             <Text role="heading" aria-level={2} style={styles.offerTitle}>Reserve ResetGuard.{'\n'}Save 40%.</Text>
             <Text style={styles.offerBody}>Complete the form to receive your personal, unique discount code by email. Your code gives you 40% off the published ResetGuard list price.</Text>
             <Text style={styles.offerBody}>Keep your code and use the same email address when claiming the offer. Redemption instructions will be provided when the Android and iOS app launches.</Text>
           </View>
-          <View style={styles.offerForm}><ResetGuardReservationForm /></View>
+          <View style={desktop && styles.offerColumn}><ResetGuardReservationForm /></View>
         </View>
       </View>
 
@@ -181,10 +181,10 @@ const styles = StyleSheet.create({
   reservationSection: { maxWidth: 1180, width: '100%', marginHorizontal: 'auto', paddingHorizontal: space.lg, paddingBottom: space.xxxl },
   reservationCard: { borderWidth: 1, borderColor: 'rgba(34,211,238,0.25)', backgroundColor: 'rgba(11,24,50,0.85)', borderRadius: radii.lg, padding: 24, gap: 32 },
   reservationDesktop: { flexDirection: 'row', alignItems: 'flex-start', padding: 36, gap: 48 },
-  offerCopy: { flex: 1, minWidth: 0, gap: 16 },
+  offerCopy: { gap: 16 },
   offerTitle: { color: colors.text, fontSize: 34, lineHeight: 43, fontWeight: '900', letterSpacing: -0.7 },
   offerBody: { color: colors.textMuted, fontSize: 15, lineHeight: 26 },
-  offerForm: { flex: 1, minWidth: 0 },
+  offerColumn: { flex: 1, minWidth: 0 },
   featuresSection: { maxWidth: 1180, width: '100%', marginHorizontal: 'auto', paddingHorizontal: space.lg, paddingBottom: space.xxxl },
   sectionTitle: { color: colors.text, fontSize: 30, lineHeight: 39, fontWeight: '800', letterSpacing: -0.5, marginTop: 10, marginBottom: 24 },
   features: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },

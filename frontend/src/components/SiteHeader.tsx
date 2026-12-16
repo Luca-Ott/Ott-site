@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image, Animated, Platform, Dimensions, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Image, Animated, Platform, ScrollView } from 'react-native';
 import { Link, usePathname, type Href } from 'expo-router';
+import useViewportWidth from '../hooks/useViewportWidth';
 import NavigationLink from './NavigationLink';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, radii, space, fontSizes } from '../theme/tokens';
+import { colors, radii, space } from '../theme/tokens';
 import { SITE_NAME } from '../data/siteIdentity';
 
 const LOGO_URL = 'https://assets.mywebsite-editor.com/user/e54dca75-a95e-43bb-ac7f-e04a22ca9584/402f4cab-f3db-457d-9e4f-21ffd3914a68';
@@ -20,15 +21,10 @@ const NAV_ITEMS: { label: string; route: string }[] = [
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  const [width, setWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1024);
+  const width = useViewportWidth();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuAnim = React.useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    const sub = Dimensions.addEventListener('change', ({ window }) => setWidth(window.width));
-    return () => sub?.remove();
-  }, []);
 
   useEffect(() => {
     if (Platform.OS !== 'web') return;

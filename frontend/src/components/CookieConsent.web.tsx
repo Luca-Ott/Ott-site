@@ -84,7 +84,7 @@ export default function CookieConsent() {
 
   if (consent === undefined) return null;
   // The policy is readable without dismissing a banner or making a choice.
-  const showBanner = consent === null && pathname !== '/cookie-policy';
+  const showBanner = consent === null && pathname !== '/cookie-policy' && pathname !== '/privacy-policy';
 
   return <>
     {consent?.analytics && <>
@@ -98,7 +98,7 @@ export default function CookieConsent() {
           <span className="ott-cookie-eyebrow">PRIVACY PREFERENCES</span>
           <h2 id="ott-cookie-heading">Your privacy, your choice.</h2>
           <p>We use essential browser storage to remember your choice. With your permission, Vercel Web Analytics and Speed Insights help us understand visits and improve performance. Optional measurement stays off until you agree.</p>
-          <a href="/cookie-policy">Read our Cookie Policy</a>
+          <a href="/cookie-policy">Cookie Policy</a> · <a href="/privacy-policy">Privacy Policy</a>
         </div>
         <div className="ott-cookie-actions">
           <button type="button" className="ott-cookie-button" onClick={() => choose(true)}>Accept all</button>

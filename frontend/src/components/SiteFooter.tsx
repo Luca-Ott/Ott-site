@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Linking, Platform, Image } fr
 import type { Href } from 'expo-router';
 import NavigationLink from './NavigationLink';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, radii, space } from '../theme/tokens';
+import { colors, space } from '../theme/tokens';
 import { SITE_NAME } from '../data/siteIdentity';
 import { RESETGUARD_PROJECT } from '../data/resetguard';
 import { openCookieSettings } from '../privacy/cookieConsent';
@@ -62,6 +62,15 @@ export default function SiteFooter() {
             <FooterLink label="Freety" href="/freety" />
             <FooterLink label="ResetGuard — Coming soon" href={RESETGUARD_PROJECT.route} />
           </View>
+
+          <View role="navigation" accessibilityLabel="Privacy and cookies" style={styles.col}>
+            <Text style={styles.colTitle}>Privacy &amp; cookies</Text>
+            <FooterLink label="Privacy Policy" href="/privacy-policy" />
+            <FooterLink label="Cookie Policy" href="/cookie-policy" />
+            <TouchableOpacity onPress={openCookieSettings} accessibilityRole="button" style={styles.linkRow}>
+              <Text style={styles.linkText}>Cookie settings</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         <View style={styles.divider} />
@@ -69,12 +78,6 @@ export default function SiteFooter() {
         <View style={styles.bottomRow}>
           <Text style={styles.copy}>© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</Text>
           <Text style={styles.copyDim}>The Black Church, St Mary’s Place, Dublin D07 P4AX — Ireland</Text>
-        </View>
-        <View style={styles.privacyRow}>
-          <FooterLink label="Cookie Policy" href="/cookie-policy" />
-          <TouchableOpacity onPress={openCookieSettings} accessibilityRole="button" style={styles.privacyButton}>
-            <Text style={styles.linkText}>Cookie settings</Text>
-          </TouchableOpacity>
         </View>
       </View>
     </View>
@@ -96,14 +99,14 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
     paddingHorizontal: space.lg,
     paddingTop: space.xxxl,
-    paddingBottom: space.xl,
+    paddingBottom: space.xxxl,
   },
   inner: { maxWidth: 1280, marginHorizontal: 'auto', width: '100%' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 40, justifyContent: 'space-between' },
   col: { minWidth: 200, flex: 1, maxWidth: 320, gap: 8 },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   logo: { width: 36, height: 36, borderRadius: 6 },
-  brandName: { color: colors.text, fontSize: 14, fontWeight: '800', letterSpacing: 0.4, textTransform: 'uppercase' },
+  brandName: { flexShrink: 1, color: colors.text, fontSize: 14, fontWeight: '800', letterSpacing: 0.4, textTransform: 'uppercase' },
   brandCopy: { color: colors.textMuted, fontSize: 13, lineHeight: 20, marginTop: 8, maxWidth: 320 },
   socials: { flexDirection: 'row', gap: 8, marginTop: 12 },
   socialBtn: { width: 36, height: 36, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bgCard, borderWidth: 1, borderColor: colors.border },
@@ -117,6 +120,4 @@ const styles = StyleSheet.create({
   bottomRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between', alignItems: 'center' },
   copy: { color: colors.textDim, fontSize: 12 },
   copyDim: { color: colors.textDim, fontSize: 12 },
-  privacyRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 24, alignItems: 'center', marginTop: 16, paddingBottom: 52 },
-  privacyButton: { minHeight: 44, justifyContent: 'center' },
 });
