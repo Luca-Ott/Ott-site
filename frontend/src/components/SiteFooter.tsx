@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, radii, space } from '../theme/tokens';
 import { SITE_NAME } from '../data/siteIdentity';
 import { RESETGUARD_PROJECT } from '../data/resetguard';
+import { openCookieSettings } from '../privacy/cookieConsent';
 
 const LOGO_URL = 'https://assets.mywebsite-editor.com/user/e54dca75-a95e-43bb-ac7f-e04a22ca9584/402f4cab-f3db-457d-9e4f-21ffd3914a68';
 
@@ -69,6 +70,12 @@ export default function SiteFooter() {
           <Text style={styles.copy}>© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</Text>
           <Text style={styles.copyDim}>The Black Church, St Mary’s Place, Dublin D07 P4AX — Ireland</Text>
         </View>
+        <View style={styles.privacyRow}>
+          <FooterLink label="Cookie Policy" href="/cookie-policy" />
+          <TouchableOpacity onPress={openCookieSettings} accessibilityRole="button" style={styles.privacyButton}>
+            <Text style={styles.linkText}>Cookie settings</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </View>
   );
@@ -110,4 +117,6 @@ const styles = StyleSheet.create({
   bottomRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between', alignItems: 'center' },
   copy: { color: colors.textDim, fontSize: 12 },
   copyDim: { color: colors.textDim, fontSize: 12 },
+  privacyRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 24, alignItems: 'center', marginTop: 16, paddingBottom: 52 },
+  privacyButton: { minHeight: 44, justifyContent: 'center' },
 });

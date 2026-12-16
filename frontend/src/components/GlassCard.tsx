@@ -1,8 +1,8 @@
 import React, { PropsWithChildren } from 'react';
-import { View, StyleSheet, ViewStyle, Platform } from 'react-native';
+import { View, StyleSheet, ViewStyle, Platform, type StyleProp } from 'react-native';
 import { colors, radii } from '../theme/tokens';
 
-type Props = PropsWithChildren<{ style?: ViewStyle | ViewStyle[]; glow?: 'blue' | 'purple' | 'cyan' | 'none' }>;
+type Props = PropsWithChildren<{ style?: StyleProp<ViewStyle>; glow?: 'blue' | 'purple' | 'cyan' | 'none' }>;
 
 export default function GlassCard({ children, style, glow = 'none' }: Props) {
   const glowColor =

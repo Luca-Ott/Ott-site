@@ -39,8 +39,6 @@ export default function Root({ children }: PropsWithChildren) {
         <link rel="manifest" href="/manifest.json" />
 
         {/* DNS prefetch for performance */}
-        <link rel="dns-prefetch" href="https://formspree.io" />
-        <link rel="preconnect" href="https://formspree.io" crossOrigin="anonymous" />
 
         {/* Sitemap reference (hint for crawlers) */}
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -78,7 +76,6 @@ export default function Root({ children }: PropsWithChildren) {
         ` }} />
 
         {/* Vercel Analytics */}
-        <script defer src="/_vercel/insights/script.js"></script>
 
         {/* Global JSON-LD Schema (Organization + WebSite) */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_SCHEMA) }} />

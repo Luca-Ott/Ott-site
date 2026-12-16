@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { SpeedInsights } from '@vercel/speed-insights/react';
+import CookieConsent from '../src/components/CookieConsent';
 import { View, Platform } from 'react-native';
 import { useEffect } from 'react';
 import { useFonts } from 'expo-font';
@@ -89,7 +89,7 @@ export default function RootLayout() {
   return (
     <View style={{ flex: 1, backgroundColor: '#05060F' }}>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#05060F' } }} />
-      <SpeedInsights />
+      <CookieConsent />
     </View>
   );
 }

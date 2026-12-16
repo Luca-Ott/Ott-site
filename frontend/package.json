@@ -3,7 +3,8 @@
   "main": "expo-router/entry",
   "version": "1.0.0",
   "scripts": {
-    "build:web": "expo export --platform web && node scripts/verify-static-site.cjs",
+    "test:consent": "node --experimental-strip-types --test src/privacy/cookieConsent.test.mjs",
+    "build:web": "expo export --platform web && node scripts/verify-static-site.cjs && node scripts/write-preview-layout.cjs",
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
@@ -49,6 +50,7 @@
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@types/react": "~19.1.10",
+    "@types/react-dom": "~19.1.0",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~10.0.0",
     "typescript": "~5.9.2"

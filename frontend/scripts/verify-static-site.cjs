@@ -22,6 +22,7 @@ for (const url of urls) {
   const file = [path.join(root, 'dist', `${relative}.html`), path.join(root, 'dist', relative, 'index.html')].find((candidate) => fs.existsSync(candidate));
   assert.ok(file, `Missing exported page (would return 404): ${url}`);
   const html = fs.readFileSync(file, 'utf8');
+  assert.ok(!/<script\b[^>]*\bsrc=["'][^"']*(?:_vercel\/(?:insights|speed-insights)|vercel-scripts\.com)/i.test(html), `Optional measurement must not load before consent: ${url}`);
   const canonicals = [...html.matchAll(/<link\b[^>]*>/g)].map((m) => attrs(m[0])).filter((a) => a.rel === 'canonical');
   assert.deepEqual(canonicals.map((a) => a.href), [url], `Invalid canonical: ${url}`);
   assert.equal([...html.matchAll(/<title\b[^>]*>/g)].length, 1, `Invalid title count: ${url}`);
@@ -42,6 +43,10 @@ for (const url of urls) {
 const homeUrl = `${origin}/`;
 const home = pages.get(homeUrl);
 assert.ok(home, 'Canonical homepage missing from sitemap');
+const cookiePolicyUrl = `${origin}/cookie-policy`;
+assert.ok(pages.has(cookiePolicyUrl), 'Cookie Policy missing from sitemap/export');
+assert.ok(links.get(homeUrl).includes(cookiePolicyUrl), 'Cookie Policy must be reachable without JavaScript');
+assert.ok(pages.get(cookiePolicyUrl).includes('ott.cookie-consent.v1'), 'Policy must document the actual preference storage');
 const homeSchemas = [...home.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 const websites = homeSchemas.filter((schema) => schema['@type'] === 'WebSite');
 const organizations = homeSchemas.filter((schema) => schema['@type'] === 'Organization');
