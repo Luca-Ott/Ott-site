@@ -20,6 +20,17 @@ const NAV_ITEMS: { label: string; route: string }[] = [
 ];
 
 export default function SiteHeader() {
+  const [showHat, setShowHat] = useState(false);
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const end = Date.parse('2027-01-07T00:00:00+01:00');
+    const remaining = end - Date.now();
+    if (remaining <= 0 || Date.now() < Date.parse('2026-12-01T00:00:00+01:00')) return;
+    setShowHat(true);
+    const timer = setTimeout(() => setShowHat(false), Math.min(remaining, 2147483647));
+    return () => clearTimeout(timer);
+  }, []);
+
   const pathname = usePathname();
   const width = useViewportWidth();
   const [scrolled, setScrolled] = useState(false);
@@ -49,7 +60,19 @@ export default function SiteHeader() {
       <View style={styles.inner}>
         <Link href="/" asChild>
           <TouchableOpacity style={styles.brand} activeOpacity={0.8} accessibilityLabel={`${SITE_NAME} — Home`}>
-            <Image source={{ uri: LOGO_URL }} style={styles.logo} resizeMode="contain" accessibilityLabel={SITE_NAME} />
+            <View>
+              <Image source={{ uri: LOGO_URL }} style={styles.logo} resizeMode="contain" accessibilityLabel={SITE_NAME} />
+              {showHat && (
+                <svg aria-hidden="true" focusable="false" width="32" height="24" viewBox="0 0 32 24"
+                  style={{ position: 'absolute', top: -13, left: -9, pointerEvents: 'none', filter: 'drop-shadow(0 1px 1px #07152a55)' }}>
+                  <path fill="#ed253e" d="M3 16Q4 1 13 1Q20 0 30 12L9 20L9 9Z" />
+                  <path fill="#b81130" d="M5 15L12 6L10 15Q19 9 27 9L30 12L9 20Z" />
+                  <path fill="#ff6470" d="M6 9Q10 -2 19 4Q12 2 6 9" />
+                  <path fill="#fff" stroke="#dee8f4" d="M8 16Q17 10 28 9C31 8 33 14 29 15Q19 16 11 22C8 24 5 18 8 16Z" />
+                  <circle cx="4" cy="16" r="3.6" fill="#fff" />
+                </svg>
+              )}
+            </View>
             <View style={styles.brandText}>
               <Text style={styles.brandName}>{SITE_NAME}</Text>
               <Text style={styles.brandTagline}>Innovating Tomorrow’s Solutions</Text>
