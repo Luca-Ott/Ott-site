@@ -96,7 +96,6 @@ export default function CareersScreen() {
   const sectionLh = Math.round(sectionFs * 1.18);
 
   const formRef = useRef<View>(null);
-  const positionsRef = useRef<View>(null);
   const [formLaidOut, setFormLaidOut] = useState(false);
 
   // Form state
@@ -266,10 +265,10 @@ export default function CareersScreen() {
             rails. We’re hiring a Freelance Sales Manager to grow SmartTrust Protocol across Europe.
           </Text>
           <View style={styles.heroCtas}>
-            <TouchableOpacity style={styles.primaryBtn} onPress={() => scrollToSection(positionsRef.current)}>
-              <Text style={styles.primaryBtnText}>See open positions</Text>
+            <NavigationLink style={styles.primaryBtn} href="/careers/freelance-sales-manager-europe">
+              <Text style={styles.primaryBtnText}>View sales role</Text>
               <Ionicons name="arrow-forward" size={16} color="#fff" />
-            </TouchableOpacity>
+            </NavigationLink>
             <TouchableOpacity
               style={styles.ghostBtn}
               onPress={() => openMailto('General application')}
@@ -324,7 +323,7 @@ export default function CareersScreen() {
         </View>
 
         {/* ============================ OPEN POSITIONS ============================ */}
-        <View style={styles.section} nativeID="open-positions" ref={positionsRef}>
+        <View style={styles.section} nativeID="open-positions">
           <ScrollReveal>
             <Text style={styles.sectionLabel}>FREELANCE POSITIONS</Text>
             <Text

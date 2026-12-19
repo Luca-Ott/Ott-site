@@ -5,7 +5,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { PracticalExample } from '../../src/components/EngineeringGuides';
+import { PracticalExample, guideUpdated } from '../../src/components/EngineeringGuides';
 import MeshBackground from '../../src/components/MeshBackground';
 import ParticleField from '../../src/components/ParticleField';
 import CustomCursor from '../../src/components/CustomCursor';
@@ -73,6 +73,7 @@ export default function ArticleScreen() {
                   description: article.excerpt,
                   url: `https://www.ott4future.com/blog/${article.slug}`,
                   datePublished: article.published_at,
+                  dateModified: guideUpdated(article.slug),
                   author: article.author,
                   section: article.category,
                   keywords: article.tags,

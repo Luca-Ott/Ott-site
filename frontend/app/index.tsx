@@ -608,10 +608,10 @@ export default function HomeScreen() {
                   ))}
                 </View>
                 <View style={styles.careersFooter}>
-                  <TouchableOpacity style={styles.primaryBtn} onPress={() => router.push('/careers')}>
-                    <Text style={styles.primaryBtnText}>Apply now</Text>
+                  <NavigationLink style={styles.primaryBtn} href="/careers/freelance-sales-manager-europe">
+                    <Text style={styles.primaryBtnText}>View sales role</Text>
                     <Ionicons name="arrow-forward" size={16} color="#fff" />
-                  </TouchableOpacity>
+                  </NavigationLink>
                   <TouchableOpacity style={styles.ghostBtn} onPress={() => Linking.openURL('mailto:info@ott4future.com?subject=Application%20%E2%80%94%20On%20Time%20Technology')}>
                     <Ionicons name="mail-outline" size={14} color={colors.text} />
                     <Text style={styles.ghostBtnText}>info@ott4future.com</Text>

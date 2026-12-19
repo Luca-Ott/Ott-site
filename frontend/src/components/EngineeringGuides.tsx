@@ -108,6 +108,52 @@ const examples = [
   },
 ] as const;
 
+const fieldNotes: Record<string, { title: string; detail: string; action: string; label: string; url: string }> = {
+  "why-dublin-is-emerging-as-europes-most-strategic-hub-for-applied-ai": {
+    "title": "How many reviews can the Dublin team handle?",
+    "detail": "Suppose two reviewers disagree on 8 of 40 sample documents. If each dispute takes 15 minutes, the team spends two hours resolving disagreements. At 400 documents a week, the same mix would need 20 hours of specialist time.",
+    "action": "Separate Irish and international documents in the next sample. If one format accounts for most disputes, revise its guidance and repeat the exercise before adding a second review team.",
+    "label": "NIST · AI Risk Management Framework",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+  },
+  "ai-agents-as-cloud-conductors-orchestrating-multi-cloud-cost-intelligence": {
+    "title": "When does moving the workload pay off?",
+    "detail": "At €0.05 per GB, the €85 transfer bill represents 1,700 GB. After storage, only €70 of the compute saving remains. The break-even volume is 1,400 GB per month.",
+    "action": "Ask the agent to compare the last three billing periods using the same currency and billing window. At 1,000 GB the saving is €20 per month. A €240 migration would take a year to recover at that rate.",
+    "label": "FinOps Foundation · FOCUS billing specification",
+    "url": "https://focus.finops.org/focus-specification/"
+  },
+  "how-generative-ai-agents-are-rearchitecting-enterprise-software-in-2026": {
+    "title": "What should the agent do with a changed request?",
+    "detail": "In a SmartTrust training scenario, a trustee approves a request for €500. A timeout hides the confirmation. The agent retries with the original reference, but the draft now says €550.",
+    "action": "Test both paths. An identical retry should return the recorded outcome. A changed amount should stop the workflow and require a fresh review. Check the audit history for one approval tied to the original amount.",
+    "label": "Amazon Builders’ Library · Making retries safe",
+    "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+  },
+  "from-lab-to-live-systems-industrialising-research-in-software-engineering": {
+    "title": "Which mistakes should stop the rollout?",
+    "detail": "In the ticket example, 12 disagreements out of 200 give a 6% disagreement rate. That figure alone cannot tell you which system was right. Have a reviewer assign the correct queue without seeing either prediction.",
+    "action": "Suppose the prototype misroutes one urgent incident. Keep urgent tickets on the existing path. Trial the new router on a small share of routine tickets and switch back if the oldest unresolved ticket exceeds the agreed response window.",
+    "label": "Google SRE Workbook · Canarying releases",
+    "url": "https://sre.google/workbook/canarying-releases/"
+  }
+};
+
+const relatedGuide: Record<string, string> = {
+  "eu-ai-act-compliance-for-irish-startups-in-2026-a-practical-engineering-playbook": "why-dublin-is-emerging-as-europes-most-strategic-hub-for-applied-ai",
+  "zero-knowledge-identity-layers-rethinking-kyc-for-institutional-finance": "ai-agents-as-cloud-conductors-orchestrating-multi-cloud-cost-intelligence",
+  "a-7step-eu-ai-act-gap-analysis-methodology-for-existing-ai-products": "how-generative-ai-agents-are-rearchitecting-enterprise-software-in-2026",
+  "designing-software-that-ages-well-architectures-for-mission-critical-longevity": "from-lab-to-live-systems-industrialising-research-in-software-engineering",
+  "why-dublin-is-emerging-as-europes-most-strategic-hub-for-applied-ai": "from-lab-to-live-systems-industrialising-research-in-software-engineering",
+  "ai-agents-as-cloud-conductors-orchestrating-multi-cloud-cost-intelligence": "how-generative-ai-agents-are-rearchitecting-enterprise-software-in-2026",
+  "how-generative-ai-agents-are-rearchitecting-enterprise-software-in-2026": "ai-agents-as-cloud-conductors-orchestrating-multi-cloud-cost-intelligence",
+  "from-lab-to-live-systems-industrialising-research-in-software-engineering": "why-dublin-is-emerging-as-europes-most-strategic-hub-for-applied-ai"
+};
+
+export function guideUpdated(slug: string) {
+  return fieldNotes[slug] ? '2026-12-19' : undefined;
+}
+
 type Topic = keyof typeof topics;
 
 function Panel({ eyebrow, title, body, children }: {
@@ -145,8 +191,27 @@ export function TopicGuides({ topic }: { topic: Topic }) {
 export function PracticalExample({ slug }: { slug: string }) {
   const example = examples.find(item => item.slug === slug);
   if (!example) return null;
+  const note = fieldNotes[slug];
+  const next = examples.find(item => item.slug === relatedGuide[slug]);
   return (
     <Panel eyebrow="IN PRACTICE" title={example.title} body={example.body}>
+      {note && (
+        <>
+          <Text role="heading" aria-level={3} style={styles.question}>{note.title}</Text>
+          <Text style={styles.body}>{note.detail}</Text>
+          <Text style={styles.body}>{note.action}</Text>
+          <NavigationLink href={note.url as `https://${string}`} style={styles.row}>
+            <Text style={styles.link}>{note.label}</Text>
+            <Text style={styles.arrow}>↗</Text>
+          </NavigationLink>
+        </>
+      )}
+      {next && (
+        <NavigationLink href={`/blog/${next.slug}`} style={styles.row}>
+          <Text style={styles.link}>{next.label}</Text>
+          <Text style={styles.arrow}>→</Text>
+        </NavigationLink>
+      )}
       <NavigationLink href={`/${example.topic}`} style={styles.row}>
         <Text style={styles.link}>{topics[example.topic][2]}</Text>
         <Text style={styles.arrow}>→</Text>
@@ -158,6 +223,7 @@ export function PracticalExample({ slug }: { slug: string }) {
 const styles = StyleSheet.create({
   wrap: { width: '100%', maxWidth: 820, alignSelf: 'center', paddingHorizontal: 20, marginVertical: 28 },
   panel: { padding: 22, borderRadius: 20, backgroundColor: '#0D1326', borderColor: '#27395B', borderWidth: 1 },
+  question: { color: colors.text, fontSize: 20, lineHeight: 27, fontWeight: '700', marginBottom: 10 },
   eyebrow: { color: colors.cyan, fontWeight: '800', letterSpacing: 1.8, fontSize: 12 },
   title: { color: colors.text, fontSize: 25, lineHeight: 32, fontWeight: '800', marginVertical: 12 },
   body: { color: '#CBD5E1', fontSize: 16, lineHeight: 26, marginBottom: 18 },
