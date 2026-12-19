@@ -1,0 +1,40 @@
+name: OTT Search Console
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 11 * * *'
+permissions:
+  contents: read
+  id-token: write
+concurrency: ott-gsc-readonly
+jobs:
+  inspect:
+    if: github.repository_id == '1124090925' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/gsc
+      - name: Validate monitor
+        run: python3 tools/gsc/test_monitor.py
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: projects/147670070249/locations/global/workloadIdentityPools/ott-github/providers/ott-actions
+          service_account: ott-index@ott-gsc-49775f945652.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          access_token_lifetime: 600s
+          create_credentials_file: false
+          export_environment_variables: false
+      - id: monitor
+        name: Inspect all pages
+        env:
+          GSC_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 tools/gsc/monitor.py
+      - name: All targets confirmed
+        if: steps.monitor.outputs.complete == 'yes'
+        run: echo "All targets confirmed"
