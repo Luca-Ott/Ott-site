@@ -1,3 +1,4 @@
+import { TopicGuides } from '../src/components/EngineeringGuides';
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Platform, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -86,7 +87,7 @@ export default function ResourcesScreen() {
     <PageShell>
       <PageSEO
         title="Resources — Whitepapers, Checklists & AI Act Tools | On Time Technology"
-        description="Free resources from On Time Technology — EU AI Act compliance checklist, fake-news detection playbook, tokenised commodities market map and custodial wallet Ireland regulatory brief."
+        description="Read free EU AI Act engineering guides and request checklists, a fake news detection playbook or briefs on tokenised commodities and Irish custodial wallets."
         canonical="https://www.ott4future.com/resources"
         keywords="EU AI Act checklist PDF, AI Act resources, fake news whitepaper, tokenized commodities report, custodial wallet Ireland brief"
         schema={[
@@ -107,15 +108,14 @@ export default function ResourcesScreen() {
 
       <View style={styles.hero}>
         <Text style={styles.eyebrow}>RESOURCES · WHITEPAPERS · CHECKLISTS</Text>
-        <Text style={[styles.title, !isDesktop && styles.titleMobile]}>
-          Knowledge for the{' '}
+        <Text accessibilityRole="header" style={[styles.title, !isDesktop && styles.titleMobile]}>
+          AI and Web3{' '}
           <GradientText style={styles.titleGrad} colors={['#60A5FA', '#A855F7', '#22D3EE']}>
-            next decade
+            resources
           </GradientText>
         </Text>
         <Text style={styles.subtitle}>
-          Practical, free-to-download resources from On Time Technology for engineering teams, founders and
-          decision-makers shipping AI, Web3 and compliant software in 2026 and beyond.
+          Read the engineering guides below without signing up, or request a checklist, playbook or market brief by email.
         </Text>
       </View>
 
@@ -187,6 +187,7 @@ export default function ResourcesScreen() {
           from On Time Technology with the document.
         </Text>
       </View>
+      <TopicGuides topic="resources" />
     </PageShell>
   );
 }

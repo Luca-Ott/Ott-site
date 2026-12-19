@@ -22,10 +22,11 @@ type Props = {
   titleColors?: string[];
   subtitle: string;
   features: ServiceFeature[];
+  children?: React.ReactNode;
 };
 
 export default function ServicePageShell({
-  seoTitle, seoDescription, canonical, eyebrow, titleStart, titleEnd, titleColors = ['#60A5FA', '#A855F7'], subtitle, features,
+  seoTitle, seoDescription, canonical, eyebrow, titleStart, titleEnd, titleColors = ['#60A5FA', '#A855F7'], subtitle, features, children,
 }: Props) {
   const router = useRouter();
   const dims = useWindowDimensions();
@@ -83,6 +84,8 @@ export default function ServicePageShell({
           );
         })}
       </View>
+
+      {children}
 
       <View style={styles.ctaSection}>
         <Text style={[styles.ctaTitle, !isDesktop && { fontSize: 28, lineHeight: 36 }]}>

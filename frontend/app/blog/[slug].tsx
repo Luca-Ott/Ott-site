@@ -5,6 +5,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 
+import { PracticalExample } from '../../src/components/EngineeringGuides';
 import MeshBackground from '../../src/components/MeshBackground';
 import ParticleField from '../../src/components/ParticleField';
 import CustomCursor from '../../src/components/CustomCursor';
@@ -154,6 +155,8 @@ export default function ArticleScreen() {
                   <MarkdownView source={article.content} />
                 </View>
               </ScrollReveal>
+
+              <PracticalExample slug={article.slug} />
 
               {/* Related */}
               {related.length > 0 && (
