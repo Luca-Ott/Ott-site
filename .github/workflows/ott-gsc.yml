@@ -23,8 +23,8 @@ jobs:
       - id: auth
         uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
         with:
-          workload_identity_provider: projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/ott-github/providers/ott-actions
-          service_account: ott-index@PROJECT_ID.iam.gserviceaccount.com
+          workload_identity_provider: projects/147670070249/locations/global/workloadIdentityPools/ott-github/providers/ott-actions
+          service_account: ott-index@ott-gsc-49775f945652.iam.gserviceaccount.com
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
           access_token_lifetime: 600s
