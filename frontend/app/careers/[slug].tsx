@@ -57,6 +57,29 @@ export default function PositionScreen() {
   }
 
   const canonical = positionUrl(position);
+  if (position.filled) {
+    return (
+      <PageShell>
+        <PageSEO title={`${position.title} — Position filled — ${SITE_NAME}`}
+          canonical={canonical} description={`The ${position.title} position has been filled. Applications are closed.`}
+          schema={[breadcrumbsSchema([
+            { name: 'Home', url: SITE_URL },
+            { name: 'Careers', url: `${SITE_URL}careers` },
+            { name: position.title, url: canonical },
+          ])]} />
+        <View style={styles.content}>
+          <View style={styles.hero}>
+            <Text style={styles.eyebrow}>HIRED</Text>
+            <Text accessibilityRole="header" style={[styles.title, { fontSize: isDesktop ? 54 : 34, lineHeight: isDesktop ? 62 : 41 }]}>{position.title}</Text>
+            <Text style={styles.body}>This position has been filled. Applications are closed.</Text>
+            <NavigationLink href="/careers" style={styles.secondaryButton}>
+              <Text style={styles.secondaryButtonText}>View open positions</Text>
+            </NavigationLink>
+          </View>
+        </View>
+      </PageShell>
+    );
+  }
   const postedDate = new Date(`${position.datePosted}T00:00:00Z`).toLocaleDateString('en-GB', {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
   });

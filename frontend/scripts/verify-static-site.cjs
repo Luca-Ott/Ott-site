@@ -105,15 +105,15 @@ for (const pathname of ['privacy-policy', 'cookie-policy', 'careers', 'special-p
 // Google Jobs requires one posting on a dedicated, crawlable page. Check the
 // exported HTML so a valid-looking React component cannot ship an empty route.
 const jobPages = [
-  ['senior-ai-engineer', 'Senior AI Engineer', '2026-05-18'],
-  ['react-developer', 'React Developer', '2026-05-18'],
-  ['blockchain-engineer', 'Blockchain Engineer', '2026-05-18'],
+  ['senior-ai-engineer', 'Senior AI Engineer', '2026-05-18', 'filled'],
+  ['react-developer', 'React Developer', '2026-05-18', 'filled'],
+  ['blockchain-engineer', 'Blockchain Engineer', '2026-05-18', 'filled'],
   ['freelance-sales-manager-europe', 'Freelance Sales Manager', '2026-10-22'],
 ];
 const readSchemas = (html) => [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
 const careersUrl = `${origin}/careers`;
 assert.ok(!readSchemas(pages.get(careersUrl)).some((schema) => schema['@type'] === 'JobPosting'), 'The careers listing must not contain individual JobPosting markup');
-for (const [slug, title, datePosted] of jobPages) {
+for (const [slug, title, datePosted, status] of jobPages) {
   const url = `${careersUrl}/${slug}`;
   const html = pages.get(url);
   assert.ok(html, `Job missing from sitemap/export: ${url}`);
@@ -121,6 +121,15 @@ for (const [slug, title, datePosted] of jobPages) {
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `Missing/duplicate job H1: ${url}`);
   const schemas = readSchemas(html);
   const postings = schemas.filter((schema) => schema['@type'] === 'JobPosting');
+  if (status === 'filled') {
+    assert.equal(postings.length, 0, `Filled jobs must not advertise openings: ${url}`);
+    assert.ok(html.includes('Applications are closed.') && html.includes(title), `Missing closed notice: ${url}`);
+    assert.ok(!html.includes('careers?role=' + slug), `Filled job still accepts applications: ${url}`);
+    for (const page of [home, pages.get(careersUrl)]) {
+      assert.ok(page.includes(title + ' — Hired. Applications closed.'), `Missing hired card: ${url}`);
+    }
+    continue;
+  }
   assert.equal(postings.length, 1, `Each job page needs exactly one JobPosting: ${url}`);
   const job = postings[0];
   assert.equal(job.title, title, `Incorrect job title: ${url}`);
