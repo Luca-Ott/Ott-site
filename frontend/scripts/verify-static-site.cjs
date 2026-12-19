@@ -41,6 +41,38 @@ for (const url of urls) {
 // separate from the blue title link. Valid markup expresses a preference;
 // Google's selected search-result label cannot be guaranteed by this check.
 const homeUrl = `${origin}/`;
+// Check the links in the exported HTML, including the return path from each example.
+const engineeringTopics = {
+  'resources': [
+    'eu-ai-act-compliance-for-irish-startups-in-2026-a-practical-engineering-playbook',
+    'highrisk-ai-under-the-eu-ai-act-a-practical-conformity-blueprint-for-ireland',
+    'a-7step-eu-ai-act-gap-analysis-methodology-for-existing-ai-products',
+  ],
+  'research-development': [
+    'zero-knowledge-identity-layers-rethinking-kyc-for-institutional-finance',
+    'designing-software-that-ages-well-architectures-for-mission-critical-longevity',
+    'cyber-resilience-vs-autonomous-attackers-redesigning-defence-for-ai-threats',
+    'why-dublin-is-emerging-as-europes-most-strategic-hub-for-applied-ai',
+    'ai-agents-as-cloud-conductors-orchestrating-multi-cloud-cost-intelligence',
+  ],
+  'nomorefakenews': [
+    'beyond-fake-news-architecting-trust-infrastructure-for-the-posttruth-internet',
+    'inside-an-ai-fake-news-detector-pipelines-graphs-and-human-oversight',
+  ],
+};
+for (const [topic, slugs] of Object.entries(engineeringTopics)) {
+  const hub = `${origin}/${topic}`;
+  assert.equal((pages.get(hub)?.match(/<h1\b/g) || []).length, 1, `Expected one H1 on ${hub}`);
+  for (const slug of slugs) {
+    const post = `${origin}/blog/${slug}`;
+    assert.equal((pages.get(post)?.match(/<h1\b/g) || []).length, 1, `Expected one H1 on ${post}`);
+    assert.ok(pages.get(post).includes('IN PRACTICE'), `Missing example on ${post}`);
+    assert.ok(links.get(hub).includes(post), `Missing guide link from ${hub} to ${post}`);
+    assert.ok(links.get(post).includes(hub), `Missing topic link from ${post} to ${hub}`);
+  }
+}
+console.log('Verified engineering guide headings, examples and reciprocal links.');
+
 const home = pages.get(homeUrl);
 assert.ok(home, 'Canonical homepage missing from sitemap');
 const cookiePolicyUrl = `${origin}/cookie-policy`;

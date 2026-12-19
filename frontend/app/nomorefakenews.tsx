@@ -1,3 +1,4 @@
+import { TopicGuides } from '../src/components/EngineeringGuides';
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -53,16 +54,14 @@ export default function NoMoreFakeNewsScreen() {
           <View style={styles.tag}><Ionicons name="sparkles" size={12} color={colors.purple} /><Text style={styles.tagText}>AI · TRUST INFRASTRUCTURE</Text></View>
           <View style={[styles.tag, { borderColor: 'rgba(34,211,238,0.4)' }]}><View style={[styles.dot, { backgroundColor: colors.cyan }]} /><Text style={[styles.tagText, { color: colors.cyan }]}>Open for investors</Text></View>
         </View>
-        <Text style={[styles.title, !isDesktop && styles.titleMobile]}>
-          Restoring trust in the{' '}
+        <Text accessibilityRole="header" style={[styles.title, !isDesktop && styles.titleMobile]}>
+          Fake news and{' '}
           <GradientText style={styles.titleGrad} colors={['#3B82F6', '#A855F7', '#22D3EE']}>
-            information age
+            deepfake detection
           </GradientText>
         </Text>
         <Text style={styles.subtitle}>
-          NoMoreFakeNews is an AI-powered platform engineered to detect, flag and dismantle disinformation in
-          real time. We combine advanced machine learning, provenance signals and a collaborative fact-checking
-          network to protect the integrity of digital information.
+          NoMoreFakeNews combines AI detection with human fact-checking. It helps reviewers trace a claim to its source, examine signs of media manipulation and decide which evidence needs further verification.
         </Text>
         <View style={styles.heroVisual}>
           <Image
@@ -102,6 +101,8 @@ export default function NoMoreFakeNewsScreen() {
           machine-readable trust signals built into the fabric of the internet. That is what we are building.
         </Text>
       </View>
+
+      <TopicGuides topic="nomorefakenews" />
 
       <View style={styles.ctaSection}>
         <GlassCard glow="purple" style={styles.ctaCard}>

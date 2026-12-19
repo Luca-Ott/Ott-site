@@ -1,18 +1,18 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { TopicGuides } from '../src/components/EngineeringGuides';
 import ServicePageShell from '../src/components/ServicePageShell';
 
 export default function ResearchDevelopmentScreen() {
   return (
     <ServicePageShell
-      seoTitle="Research & Development — On Time Technology"
-      seoDescription="R&D services from On Time Technology Ltd — exploring AI, Web3, trust infrastructure and emerging technologies for the next decade."
+      seoTitle="Applied AI & Software R&D | On Time Technology"
+      seoDescription="Explore applied AI, digital identity and cyber resilience research with On Time Technology. See how to test a prototype before investing in a full build."
       canonical="https://www.ott4future.com/research-development"
       eyebrow="RESEARCH & DEVELOPMENT"
-      titleStart="From idea to"
-      titleEnd="breakthrough"
+      titleStart="Applied AI and"
+      titleEnd="software R&D"
       titleColors={['#A855F7', '#EC4899']}
-      subtitle="We run a quietly ambitious R&D programme exploring the technologies that will define the next decade — from frontier AI and verifiable trust to programmable commerce and cyber resilience."
+      subtitle="We help teams test software ideas with prototypes, from AI systems that verify content to digital identity services that limit the personal data they collect."
       features={[
         { icon: 'sparkles-outline', title: 'Applied AI', body: 'LLM agents, retrieval, evaluation pipelines and bespoke models trained on your domain.' },
         { icon: 'cube-outline', title: 'Web3 & Tokenisation', body: 'Smart contracts, on-chain identity, tokenised commodities and programmable settlement.' },
@@ -21,7 +21,9 @@ export default function ResearchDevelopmentScreen() {
         { icon: 'planet-outline', title: 'Frontier Prototypes', body: 'Rapid build-measure-learn loops to de-risk strategic bets before investing at scale.' },
         { icon: 'school-outline', title: 'Capability Transfer', body: 'We embed our research into your team via workshops, documentation and joint projects.' },
       ]}
-    />
+    >
+      <TopicGuides topic="research-development" />
+    </ServicePageShell>
   );
 }
-const _s = StyleSheet.create({});
+
