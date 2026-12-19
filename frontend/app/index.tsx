@@ -25,6 +25,8 @@ import GlassCard from '../src/components/GlassCard';
 import GradientText from '../src/components/GradientText';
 import SiteHeader from '../src/components/SiteHeader';
 import SiteFooter from '../src/components/SiteFooter';
+import HiredCard from '../src/components/HiredCard';
+import { getPosition } from '../src/data/careers';
 import NavigationLink from '../src/components/NavigationLink';
 import OrbitVisual from '../src/components/OrbitVisual';
 import PageSEO, { softwareAppSchema } from '../src/components/PageSEO';
@@ -565,7 +567,7 @@ export default function HomeScreen() {
                   style={StyleSheet.absoluteFill}
                 />
                 <Text style={styles.careersIntro}>
-                  We are hiring freelance sales and engineering specialists — remote roles helping bring our technology to market.
+                  We’re hiring a Freelance Sales Manager to bring SmartTrust Protocol to European markets.
                 </Text>
                 <View style={[styles.careersGrid, !isDesktop && styles.careersGridMobile]}>
                   {[
@@ -573,7 +575,20 @@ export default function HomeScreen() {
                     { id: 'senior-ai-engineer', t: 'Senior AI Engineer', s: 'Python · PyTorch · LLMs · RAG', icon: 'sparkles' as const, c: '#60A5FA' },
                     { id: 'react-developer', t: 'React Developer', s: 'React · React Native · Expo · TS', icon: 'logo-react' as const, c: '#22D3EE' },
                     { id: 'blockchain-engineer', t: 'Blockchain Engineer', s: 'Solidity · EVM · Smart Contracts', icon: 'cube' as const, c: '#A855F7' },
-                  ].map((p) => (
+                  ].map((p) => getPosition(p.id)?.filled ? (
+                    <HiredCard key={p.id} id={p.id} title={p.t} compact
+                      style={isDesktop ? { flex: 1, minWidth: 240 } : { width: '100%' }}>
+                      <View style={styles.careerChipCard}>
+                        <View style={[styles.careerChipIcon, { backgroundColor: p.c + '24' }]}>
+                          <Ionicons name={p.icon} size={20} color={p.c} />
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <Text style={styles.careerChipTitle}>{p.t}</Text>
+                          <Text style={styles.careerChipSub}>{p.s}</Text>
+                        </View>
+                      </View>
+                    </HiredCard>
+                  ) : (
                     <NavigationLink
                       key={p.id}
                       activeOpacity={0.85}

@@ -24,6 +24,7 @@ import ScrollReveal from '../src/components/ScrollReveal';
 import PageSEO, { breadcrumbsSchema, faqSchema } from '../src/components/PageSEO';
 import Breadcrumbs from '../src/components/Breadcrumbs';
 import NavigationLink from '../src/components/NavigationLink';
+import HiredCard from '../src/components/HiredCard';
 import { CAREERS_EMAIL, POSITIONS, getPosition } from '../src/data/careers';
 import { colors, radii, space } from '../src/theme/tokens';
 
@@ -82,7 +83,8 @@ const FAQ_ITEMS = [
 export default function CareersScreen() {
   const router = useRouter();
   const { role } = useLocalSearchParams<{ role?: string | string[] }>();
-  const requestedRole = getPosition((Array.isArray(role) ? role[0] : role) || '');
+  const requested = getPosition((Array.isArray(role) ? role[0] : role) || '');
+  const requestedRole = requested?.filled ? undefined : requested;
   const width = useViewportWidth();
   const isDesktop = width >= 900;
   const isTablet = width >= 640;
@@ -98,7 +100,7 @@ export default function CareersScreen() {
   const [formLaidOut, setFormLaidOut] = useState(false);
 
   // Form state
-  const [selectedRole, setSelectedRole] = useState<string>(POSITIONS[0].title);
+  const [selectedRole, setSelectedRole] = useState<string>(POSITIONS.find(p => !p.filled)?.title ?? 'Open application');
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -192,10 +194,10 @@ export default function CareersScreen() {
   return (
     <PageShell>
       <PageSEO
-        title="Careers at On Time Technology — Freelance Software & Sales Roles"
-        description="Join On Time Technology: freelance sales opportunities for SmartTrust Protocol across Europe, plus AI, React and blockchain engineering roles. Remote work."
+        title="Careers at On Time Technology — Freelance Sales Manager"
+        description="Join On Time Technology: freelance sales opportunities for SmartTrust Protocol across Europe, working remotely."
         canonical="https://www.ott4future.com/careers"
-        keywords="careers On Time Technology, freelance sales manager Europe, SmartTrust Protocol sales, B2B SaaS sales, freelance AI engineer Ireland, freelance React developer remote, freelance blockchain engineer, ott4future jobs"
+        keywords="careers On Time Technology, freelance sales manager Europe, SmartTrust Protocol sales, B2B SaaS sales, ott4future jobs"
         schema={[
           breadcrumbsSchema([
             { name: 'Home', url: 'https://www.ott4future.com/' },
@@ -261,8 +263,7 @@ export default function CareersScreen() {
           <Text style={styles.heroSub}>
             We are an Irish AI-native software house building anti-disinformation platforms,
             EU AI Act compliance tooling, custodial wallet infrastructure and tokenised commodity
-            rails. We are hiring freelance specialists to build our platforms and grow their
-            reach across European markets.
+            rails. We’re hiring a Freelance Sales Manager to grow SmartTrust Protocol across Europe.
           </Text>
           <View style={styles.heroCtas}>
             <TouchableOpacity style={styles.primaryBtn} onPress={() => scrollToSection(positionsRef.current)}>
@@ -325,7 +326,7 @@ export default function CareersScreen() {
         {/* ============================ OPEN POSITIONS ============================ */}
         <View style={styles.section} nativeID="open-positions" ref={positionsRef}>
           <ScrollReveal>
-            <Text style={styles.sectionLabel}>OPEN POSITIONS · FREELANCE</Text>
+            <Text style={styles.sectionLabel}>FREELANCE POSITIONS</Text>
             <Text
               style={[
                 styles.sectionTitle,
@@ -349,6 +350,15 @@ export default function CareersScreen() {
           <View style={styles.positionsCol}>
             {POSITIONS.map((p, idx) => (
               <ScrollReveal key={p.id} delay={idx * 100}>
+                {p.filled ? (
+                  <HiredCard id={p.id} title={p.title}>
+                    <View style={styles.positionCard}>
+                      <Text style={styles.positionTitle}>{p.title}</Text>
+                      <Text numberOfLines={2} style={styles.positionSummary}>{p.summary}</Text>
+                      <Text numberOfLines={1} style={styles.positionDesc}>{p.stack.join(' · ')}</Text>
+                    </View>
+                  </HiredCard>
+                ) : (
                 <GlassCard glow={p.glow} style={styles.positionCard}>
                   <View
                     style={[
@@ -457,6 +467,7 @@ export default function CareersScreen() {
                     ))}
                   </View>
                 </GlassCard>
+                )}
               </ScrollReveal>
             ))}
           </View>
@@ -560,7 +571,7 @@ export default function CareersScreen() {
               {/* Role selector */}
               <Text style={styles.label}>Role you are applying for</Text>
               <View style={styles.roleChipsRow}>
-                {POSITIONS.map((p) => {
+                {POSITIONS.filter(p => !p.filled).map((p) => {
                   const active = selectedRole === p.title;
                   return (
                     <TouchableOpacity

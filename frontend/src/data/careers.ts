@@ -12,6 +12,7 @@ export const REMOTE_POLICY = 'All roles are 100% remote. We prefer an EU-friendl
 // Keep dates editorial: rebuilding the site must not republish or extend a job.
 export type Position = {
   id: string;
+  filled?: boolean;
   title: string;
   location: string;
   type: string;
@@ -58,6 +59,7 @@ export const POSITIONS: Position[] = [
   {
     datePosted: '2026-05-18',
     id: 'senior-ai-engineer',
+    filled: true,
     title: 'Senior AI Engineer',
     location: 'Remote · Dublin friendly',
     type: 'Freelance · Long-term contract',
@@ -79,6 +81,7 @@ export const POSITIONS: Position[] = [
   {
     datePosted: '2026-05-18',
     id: 'react-developer',
+    filled: true,
     title: 'React Developer',
     location: 'Remote · Europe time-zone',
     type: 'Freelance · Project-based or retainer',
@@ -100,6 +103,7 @@ export const POSITIONS: Position[] = [
   {
     datePosted: '2026-05-18',
     id: 'blockchain-engineer',
+    filled: true,
     title: 'Blockchain Engineer',
     location: 'Remote · Worldwide',
     type: 'Freelance · Long-term contract',
