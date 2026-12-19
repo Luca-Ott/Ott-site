@@ -15,7 +15,18 @@ const links = new Map();
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
 
-for (const url of urls) {
+const jobPages = [
+  ['senior-ai-engineer', 'Senior AI Engineer', '2026-05-18', 'filled'],
+  ['react-developer', 'React Developer', '2026-05-18', 'filled'],
+  ['blockchain-engineer', 'Blockchain Engineer', '2026-05-18', 'filled'],
+  ['freelance-sales-manager-europe', 'Freelance Sales Manager', '2026-10-22'],
+];
+const closedUrls = jobPages.filter(([, , , status]) => status === 'filled')
+  .map(([slug]) => `${origin}/careers/${slug}`);
+for (const url of closedUrls) assert.ok(!urls.includes(url), `Filled job still in sitemap: ${url}`);
+
+// Keep checking the archived job pages even though they are no longer submitted to search engines.
+for (const url of [...urls, ...closedUrls]) {
   const parsed = new URL(url);
   assert.equal(parsed.origin, origin, `Non-canonical sitemap host: ${url}`);
   const relative = parsed.pathname.slice(1);
@@ -49,6 +60,8 @@ const engineeringTopics = {
     'a-7step-eu-ai-act-gap-analysis-methodology-for-existing-ai-products',
   ],
   'research-development': [
+    'how-generative-ai-agents-are-rearchitecting-enterprise-software-in-2026',
+    'from-lab-to-live-systems-industrialising-research-in-software-engineering',
     'zero-knowledge-identity-layers-rethinking-kyc-for-institutional-finance',
     'designing-software-that-ages-well-architectures-for-mission-critical-longevity',
     'cyber-resilience-vs-autonomous-attackers-redesigning-defence-for-ai-threats',
@@ -136,12 +149,6 @@ for (const pathname of ['privacy-policy', 'cookie-policy', 'careers', 'special-p
 
 // Google Jobs requires one posting on a dedicated, crawlable page. Check the
 // exported HTML so a valid-looking React component cannot ship an empty route.
-const jobPages = [
-  ['senior-ai-engineer', 'Senior AI Engineer', '2026-05-18', 'filled'],
-  ['react-developer', 'React Developer', '2026-05-18', 'filled'],
-  ['blockchain-engineer', 'Blockchain Engineer', '2026-05-18', 'filled'],
-  ['freelance-sales-manager-europe', 'Freelance Sales Manager', '2026-10-22'],
-];
 const readSchemas = (html) => [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
 const careersUrl = `${origin}/careers`;
 assert.ok(!readSchemas(pages.get(careersUrl)).some((schema) => schema['@type'] === 'JobPosting'), 'The careers listing must not contain individual JobPosting markup');
@@ -200,7 +207,8 @@ for (const [slug, title, datePosted, status] of jobPages) {
 const salesUrl = `${careersUrl}/freelance-sales-manager-europe`;
 assert.ok(links.get(homeUrl).includes(salesUrl), 'Homepage must link directly to the featured sales role');
 assert.ok(home.includes('Freelance Sales Manager') && home.includes('European'), 'Homepage must promote the European sales opening');
+assert.ok(links.get(salesUrl).includes(origin + '/smarttrust'), 'Missing product link on sales role');
 const salesSchema = readSchemas(pages.get(salesUrl)).find((schema) => schema['@type'] === 'JobPosting');
 assert.ok(salesSchema.description.includes('SmartTrust Protocol') && salesSchema.description.includes('Europe'), 'Sales posting must identify product and territory');
 assert.ok(!salesSchema.description.includes('Competitive day-rates'), 'Do not apply engineering compensation promises to the sales role');
-console.log(`Static site verified: ${urls.length} canonical pages, ${articles.length} complete articles, ${jobPages.length} dedicated job pages, all reachable through HTML links; site identity: ${siteName}.`);
+console.log(`Static site verified: ${urls.length} sitemap entries, ${articles.length} complete articles, ${jobPages.length} dedicated job pages, all reachable through HTML links; site identity: ${siteName}.`);

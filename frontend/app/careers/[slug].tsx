@@ -88,7 +88,9 @@ export default function PositionScreen() {
     <PageShell>
       <PageSEO
         title={`${position.title} — ${position.location} — ${SITE_NAME}`}
-        description={position.summary}
+        description={position.id === 'freelance-sales-manager-europe'
+          ? 'Apply worldwide for a remote Freelance Sales Manager role selling SmartTrust Protocol to banks, trust companies and family offices across Europe.'
+          : position.summary}
         canonical={canonical}
         keywords={`${position.title}, remote freelance jobs, ${position.stack.join(', ')}, ${SITE_NAME}`}
         schema={[
@@ -142,6 +144,21 @@ export default function PositionScreen() {
           <Text role="heading" aria-level={2} style={styles.sectionTitle}>About the role</Text>
           <Text style={styles.body}>{position.description}</Text>
 
+          {position.id === 'freelance-sales-manager-europe' && (
+            <>
+              <Text role="heading" aria-level={2} style={styles.sectionTitle}>What a client conversation looks like</Text>
+              <Text style={styles.body}>
+                A family office wants to see how trustees review a distribution before funds are released.
+                Ask who initiates the request, who approves it and what evidence the team needs to keep.
+                Use those answers to plan a demonstration with our product team and agree on the next step with the client.
+              </Text>
+              <NavigationLink href="/smarttrust" style={styles.secondaryButton}>
+                <Text style={styles.secondaryButtonText}>Explore SmartTrust Protocol</Text>
+                <Ionicons name="arrow-forward" size={16} color={colors.text} />
+              </NavigationLink>
+            </>
+          )}
+
           <Text role="heading" aria-level={2} style={styles.sectionTitle}>What you bring</Text>
           <View style={styles.requirements}>
             {position.requirements.map((requirement) => (
@@ -165,6 +182,8 @@ export default function PositionScreen() {
 
           <Text role="heading" aria-level={2} style={styles.sectionTitle}>How to apply</Text>
           <Text style={styles.body}>
+            {position.id === 'freelance-sales-manager-europe' &&
+              'In your introduction, describe a European market you know and how you helped a client evaluate a software product. Please leave out confidential client details. '}
             Use our application form with this role selected, or email your introduction,
             LinkedIn profile and portfolio to {CAREERS_EMAIL}.
           </Text>
