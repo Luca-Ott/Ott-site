@@ -23,6 +23,20 @@ const topics = {
 
 const examples = [
   {
+    slug: 'how-generative-ai-agents-are-rearchitecting-enterprise-software-in-2026',
+    topic: 'research-development',
+    label: 'Testing AI agents in enterprise software',
+    title: 'What happens when an agent retries a task?',
+    body: 'Imagine a support agent that opens a replacement order. The order system saves it, but the reply times out. Replay the same request with the original operation ID and check the order history. A passing test shows one replacement, one customer notification and a record of both attempts. If the agent cannot confirm the outcome, route the case to a person before dispatch.',
+  },
+  {
+    slug: 'from-lab-to-live-systems-industrialising-research-in-software-engineering',
+    topic: 'research-development',
+    label: 'Moving a research prototype into production',
+    title: 'Run the prototype beside the current system',
+    body: 'Take a prototype that routes support tickets. Let it suggest a queue while the existing service still assigns each ticket. In a sample of 200 tickets, suppose the systems disagree on 12. Review those 12 with the support team and check a sample of the agreements for shared mistakes. If either system misses an urgent case, add it to the release tests and repeat the trial.',
+  },
+  {
     slug: 'eu-ai-act-compliance-for-irish-startups-in-2026-a-practical-engineering-playbook',
     topic: 'resources',
     label: 'AI systems inventory for Irish startups',
