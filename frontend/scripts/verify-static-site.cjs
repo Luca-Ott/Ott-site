@@ -211,4 +211,28 @@ assert.ok(links.get(salesUrl).includes(origin + '/smarttrust'), 'Missing product
 const salesSchema = readSchemas(pages.get(salesUrl)).find((schema) => schema['@type'] === 'JobPosting');
 assert.ok(salesSchema.description.includes('SmartTrust Protocol') && salesSchema.description.includes('Europe'), 'Sales posting must identify product and territory');
 assert.ok(!salesSchema.description.includes('Competitive day-rates'), 'Do not apply engineering compensation promises to the sales role');
+// Verify crawlable links and the rendered examples in the exported HTML.
+for (const [source, target] of [
+  [
+    "eu-ai-act-compliance-for-irish-startups-in-2026-a-practical-engineering-playbook",
+    "why-dublin-is-emerging-as-europes-most-strategic-hub-for-applied-ai"
+  ],
+  [
+    "zero-knowledge-identity-layers-rethinking-kyc-for-institutional-finance",
+    "ai-agents-as-cloud-conductors-orchestrating-multi-cloud-cost-intelligence"
+  ],
+  [
+    "a-7step-eu-ai-act-gap-analysis-methodology-for-existing-ai-products",
+    "how-generative-ai-agents-are-rearchitecting-enterprise-software-in-2026"
+  ],
+  [
+    "designing-software-that-ages-well-architectures-for-mission-critical-longevity",
+    "from-lab-to-live-systems-industrialising-research-in-software-engineering"
+  ]
+]) {
+  const url = origin + '/blog/' + target;
+  assert.ok(links.get(origin + '/blog/' + source).includes(url), 'Missing reading link to ' + url);
+  assert.ok(readSchemas(pages.get(url)).some(s => s['@type'] === 'Article' && s.dateModified >= '2026-12-19'), 'Missing article update for ' + url);
+  assert.ok(links.get(url).some(href => /https:\/\/(www\.nist\.gov|focus\.finops\.org|aws\.amazon\.com|sre\.google)\//.test(href)), 'Missing technical reference on ' + url);
+}
 console.log(`Static site verified: ${urls.length} sitemap entries, ${articles.length} complete articles, ${jobPages.length} dedicated job pages, all reachable through HTML links; site identity: ${siteName}.`);

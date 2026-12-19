@@ -152,6 +152,12 @@ export default function PositionScreen() {
                 Ask who initiates the request, who approves it and what evidence the team needs to keep.
                 Use those answers to plan a demonstration with our product team and agree on the next step with the client.
               </Text>
+              <Text role="heading" aria-level={2} style={styles.sectionTitle}>Where can I work?</Text>
+              <Text style={styles.body}>
+                You can apply from anywhere in the world. The territory is Europe. In your introduction,
+                you can mention the countries you cover, the languages you use with clients and how you
+                would arrange a remote demonstration across time zones.
+              </Text>
               <NavigationLink href="/smarttrust" style={styles.secondaryButton}>
                 <Text style={styles.secondaryButtonText}>Explore SmartTrust Protocol</Text>
                 <Ionicons name="arrow-forward" size={16} color={colors.text} />
