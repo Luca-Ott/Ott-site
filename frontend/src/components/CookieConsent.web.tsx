@@ -84,7 +84,8 @@ export default function CookieConsent() {
 
   if (consent === undefined) return null;
   // The policy is readable without dismissing a banner or making a choice.
-  const showBanner = consent === null && pathname !== '/cookie-policy' && pathname !== '/privacy-policy';
+  const isAppPolicy = pathname === '/resetguard-privacy-policy';
+  const showBanner = consent === null && !isAppPolicy && pathname !== '/cookie-policy' && pathname !== '/privacy-policy';
 
   return <>
     {consent?.analytics && <>
@@ -106,7 +107,7 @@ export default function CookieConsent() {
           <button type="button" className="ott-cookie-button ott-cookie-outline" onClick={showSettings}>Preferences</button>
         </div>
       </section>}
-      {!showBanner && <button ref={launcher} type="button" className="ott-cookie-launcher" onClick={showSettings} aria-haspopup="dialog">
+      {!showBanner && !isAppPolicy && <button ref={launcher} type="button" className="ott-cookie-launcher" onClick={showSettings} aria-haspopup="dialog">
         <span aria-hidden="true">☷</span> Cookie settings
       </button>}
       {notice && <div className="ott-cookie-notice">

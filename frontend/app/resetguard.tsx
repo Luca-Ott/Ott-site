@@ -138,6 +138,9 @@ export default function ResetGuardScreen() {
           ))}
         </View>
         <Text style={styles.compatibility}>Emergency reset requires a compatible device and the required device-management enrolment. Available activation methods depend on the operating system and device configuration.</Text>
+        <NavigationLink href="/resetguard-privacy-policy" style={styles.privacyLink}>
+          <Text style={styles.privacyText}>ResetGuard app privacy policy</Text>
+        </NavigationLink>
         <Text style={styles.credit}>A project by {SITE_NAME}.</Text>
       </View>
     </PageShell>
@@ -193,5 +196,7 @@ const styles = StyleSheet.create({
   featureTitle: { color: colors.text, fontSize: 18, fontWeight: '800', lineHeight: 25 },
   featureBody: { color: colors.textMuted, fontSize: 14, lineHeight: 23 },
   compatibility: { color: colors.textMuted, fontSize: 13, lineHeight: 22, maxWidth: 850, marginTop: 26 },
+  privacyLink: { alignSelf: 'flex-start', maxWidth: '100%', minHeight: 44, justifyContent: 'center', marginTop: 4 },
+  privacyText: { color: '#8BDCED', fontSize: 14, lineHeight: 23, textDecorationLine: 'underline' },
   credit: { color: colors.textDim, fontSize: 12, marginTop: 14 },
 });

@@ -95,6 +95,13 @@ assert.ok(pages.get(cookiePolicyUrl).includes('ott.cookie-consent.v1'), 'Policy 
 const privacyPolicyUrl = `${origin}/privacy-policy`;
 assert.ok(pages.has(privacyPolicyUrl), 'Privacy Policy missing from sitemap/export');
 assert.ok(links.get(privacyPolicyUrl).includes('mailto:Info@ott4future.com'), 'Missing privacy contact');
+const resetGuardPolicyUrl = `${origin}/resetguard-privacy-policy`;
+assert.ok(pages.has(resetGuardPolicyUrl), 'ResetGuard app privacy policy missing from sitemap/export');
+assert.ok(links.get(resetGuardPolicyUrl).includes('mailto:Info@ott4future.com'), 'Missing ResetGuard privacy contact');
+for (const referringPage of [`${origin}/resetguard`, privacyPolicyUrl]) {
+  assert.ok(links.get(referringPage).includes(resetGuardPolicyUrl), `Missing ResetGuard policy link on ${referringPage}`);
+  assert.ok(links.get(resetGuardPolicyUrl).includes(referringPage), `Missing link back to ${referringPage}`);
+}
 for (const [url, html] of pages) {
   const menu = html.match(/<nav\b[^>]*aria-label="Privacy and cookies"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(menu?.includes('href="/privacy-policy"') && menu.includes('href="/cookie-policy"') && menu.includes('Cookie settings'), `Missing privacy navigation: ${url}`);
@@ -143,7 +150,7 @@ for (const summary of articles) {
   assert.ok(links.get(`${origin}/blog`).includes(url), `Article not linked from blog: ${url}`);
 }
 
-for (const pathname of ['privacy-policy', 'cookie-policy', 'careers', 'special-projects', 'software-design', 'ai-act-compliance', 'blog']) {
+for (const pathname of ['privacy-policy', 'resetguard-privacy-policy', 'cookie-policy', 'careers', 'special-projects', 'software-design', 'ai-act-compliance', 'blog']) {
   assert.equal([...pages.get(`${origin}/${pathname}`).matchAll(/<h1\b/g)].length, 1, `Missing/duplicate page H1: ${pathname}`);
 }
 
