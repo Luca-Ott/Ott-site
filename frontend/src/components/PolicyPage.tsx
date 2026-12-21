@@ -11,7 +11,7 @@ import { colors, radii, space } from '../theme/tokens';
 
 type PolicyProps = React.PropsWithChildren<{
   title: string;
-  path: 'cookie-policy' | 'privacy-policy';
+  path: 'cookie-policy' | 'privacy-policy' | 'resetguard-privacy-policy';
   description: string;
   updated: string;
   lead: string;

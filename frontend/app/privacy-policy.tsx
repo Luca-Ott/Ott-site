@@ -11,7 +11,7 @@ export default function PrivacyPolicyScreen() {
       title="Privacy Policy"
       path="privacy-policy"
       description="How On Time Technology Ltd handles website visits, enquiries, resource requests, job applications and ResetGuard reservations, and how to exercise your privacy rights."
-      updated="16 December 2026"
+      updated="21 December 2026"
       lead="You can browse ott4future.com without giving us your name or agreeing to analytics. Here’s what happens when you visit, contact us or reserve a ResetGuard offer."
     >
       <Section title="Who is responsible for your data?">
@@ -46,6 +46,7 @@ export default function PrivacyPolicyScreen() {
           <Text accessibilityRole="header" aria-level={3} style={styles.cardTitle}>ResetGuard reservations</Text>
           <Text style={styles.body}>With your consent, we use your name, email and preferred platform to reserve your discount and email your confirmation, personal code and launch offer. We record your code, reservation status, consent and email delivery details. We do not collect payment details here.</Text>
           <Text style={styles.body}>You can withdraw consent at any time by emailing us from your reservation address. To limit repeated submissions, we also keep a coded reference derived from your IP address for two days. Our legal basis for this check is our legitimate interest in preventing misuse.</Text>
+          <PolicyLink href="/resetguard-privacy-policy" label="Read the separate ResetGuard app privacy policy" />
         </View>
       </Section>
 
