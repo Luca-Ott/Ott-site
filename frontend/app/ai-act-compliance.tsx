@@ -157,7 +157,7 @@ export default function AIActComplianceScreen() {
         <View style={styles.ctaRow}>
           <TouchableOpacity style={styles.primaryBtn} onPress={() => router.push('/resources')}>
             <Ionicons name="download-outline" size={16} color="#fff" />
-            <Text style={styles.primaryBtnText}>Download the AI Act checklist</Text>
+            <Text style={styles.primaryBtnText}>Request the checklist</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.ghostBtn} onPress={() => router.push('/contact')}>
             <Text style={styles.ghostBtnText}>Talk to our team</Text>
@@ -252,7 +252,7 @@ export default function AIActComplianceScreen() {
       </Section>
 
       {/* 4. TIMELINE */}
-      <Section title="4. Compliance timeline" Key dates under the amended EU AI Act.>
+      <Section title="4. Compliance timeline" subtitle="Key dates under the amended EU AI Act.">
         <Para>
           Regulation (EU) 2026/1744 amended Article 113(c) of the AI Act. The two high-risk dates below cover Chapter III, Sections 1 to 3, except Article 6(5). For systems already on the market or in service, check the transitional rules in Article 111.
         </Para>
