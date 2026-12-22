@@ -151,6 +151,7 @@ const relatedGuide: Record<string, string> = {
 };
 
 export function guideUpdated(slug: string) {
+  if (examples.some(item => item.topic === 'resources' && item.slug === slug)) return '2026-12-22';
   return fieldNotes[slug] ? '2026-12-19' : undefined;
 }
 
@@ -178,6 +179,12 @@ export function TopicGuides({ topic }: { topic: Topic }) {
   const [title, body] = topics[topic];
   return (
     <Panel eyebrow="ENGINEERING GUIDES" title={title} body={body}>
+      {topic === 'resources' && (
+        <NavigationLink href="/ai-act-compliance" style={styles.row}>
+          <Text style={styles.link}>EU AI Act timeline · Annex III and Annex I</Text>
+          <Text style={styles.arrow}>→</Text>
+        </NavigationLink>
+      )}
       {examples.filter(item => item.topic === topic).map(item => (
         <NavigationLink key={item.slug} href={`/blog/${item.slug}`} style={styles.row}>
           <Text style={styles.link}>{item.label}</Text>
@@ -195,6 +202,12 @@ export function PracticalExample({ slug }: { slug: string }) {
   const next = examples.find(item => item.slug === relatedGuide[slug]);
   return (
     <Panel eyebrow="IN PRACTICE" title={example.title} body={example.body}>
+      {example.topic === 'resources' && (
+        <NavigationLink href="/ai-act-compliance" style={styles.row}>
+          <Text style={styles.link}>Check the amended EU AI Act timeline</Text>
+          <Text style={styles.arrow}>→</Text>
+        </NavigationLink>
+      )}
       {note && (
         <>
           <Text role="heading" aria-level={3} style={styles.question}>{note.title}</Text>

@@ -242,4 +242,21 @@ for (const [source, target] of [
   assert.ok(readSchemas(pages.get(url)).some(s => s['@type'] === 'Article' && s.dateModified >= '2026-12-19'), 'Missing article update for ' + url);
   assert.ok(links.get(url).some(href => /https:\/\/(www\.nist\.gov|focus\.finops\.org|aws\.amazon\.com|sre\.google)\//.test(href)), 'Missing technical reference on ' + url);
 }
+// Check the public HTML as well as the FAQ answers presented to search engines.
+const actUrl = origin + '/ai-act-compliance';
+const actHtml = pages.get(actUrl);
+const actSchemas = readSchemas(actHtml);
+const actFaq = actSchemas.find(s => s['@type'] === 'FAQPage');
+const actGuide = actSchemas.find(s => s['@type'] === 'TechArticle');
+assert.ok(links.get(actUrl).includes('https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng'));
+assert.ok(actFaq?.mainEntity?.length && actGuide?.citation === 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng');
+for (const date of ['2 December 2027', '2 August 2028']) {
+  assert.ok(actGuide.description.includes(date));
+  assert.ok(actFaq.mainEntity.some(q => q.acceptedAnswer.text.includes(date)));
+  for (const url of [actUrl, ...articles.filter(a => a.slug.includes('ai-act')).map(a => origin + '/blog/' + a.slug)]) {
+    const body = pages.get(url).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, '');
+    assert.ok(body.includes(date), 'Missing high-risk date in ' + url);
+    assert.doesNotMatch(body, /2026 Is a Hard Deadline|Full applicability.{0,10}all provisions in force/i);
+  }
+}
 console.log(`Static site verified: ${urls.length} sitemap entries, ${articles.length} complete articles, ${jobPages.length} dedicated job pages, all reachable through HTML links; site identity: ${siteName}.`);
