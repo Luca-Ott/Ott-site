@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 
+import NavigationLink from '../src/components/NavigationLink';
 import PageShell from '../src/components/PageShell';
 import GlassCard from '../src/components/GlassCard';
 import GradientText from '../src/components/GradientText';
@@ -11,21 +12,26 @@ import PageSEO, { breadcrumbsSchema, faqSchema } from '../src/components/PageSEO
 import Breadcrumbs from '../src/components/Breadcrumbs';
 import { colors, radii, space } from '../src/theme/tokens';
 
+const AMENDMENT = 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng';
+const ANNEX_III = '2 December 2027';
+const ANNEX_I = '2 August 2028';
+const SUMMARY = `EU AI Act guide for software teams. High-risk requirements apply from ${ANNEX_III} for Annex III and ${ANNEX_I} for Annex I under Regulation (EU) 2026/1744.`;
+
 const FAQ_ITEMS = [
   {
     question: 'What is the EU AI Act and who does it apply to?',
     answer:
-      'The EU AI Act is the European Union\u2019s comprehensive regulation on artificial intelligence, in force since 2024 and gradually applicable through 2026\u20132027. It applies to providers, deployers, importers and distributors of AI systems that are placed on the EU market or whose output is used inside the EU \u2014 regardless of where the company is based.',
+      'Regulation (EU) 2024/1689 sets rules for AI in the EU. It covers providers, deployers, importers and distributors. Providers and deployers outside the EU can also fall within scope when the output of their systems is used in the EU.',
   },
   {
     question: 'Does the EU AI Act apply to startups in Ireland?',
     answer:
-      'Yes. Irish startups developing or deploying AI systems in the EU must comply with the AI Act. Ireland\u2019s designated competent authority will supervise enforcement. SMEs benefit from proportional obligations and access to AI sandboxes, but high-risk systems still require full conformity assessment.',
+      'Yes, if their activities fall within scope. An Irish startup should identify its role for each system, check for prohibited practices and document the intended use before deciding which high-risk requirements apply.',
   },
   {
     question: 'What is a "high-risk" AI system under the Act?',
     answer:
-      'High-risk AI systems are those listed in Annex III (e.g. biometrics, critical infrastructure, education, employment, essential services, law enforcement, migration, justice, democratic processes) or those used as safety components of regulated products. They must meet strict requirements: risk management, data governance, technical documentation, transparency, human oversight, accuracy and cybersecurity.',
+      'Article 6(2) covers the uses listed in Annex III, subject to Article 6(3). Article 6(1) covers AI products and safety components under Annex I legislation where a third-party conformity assessment is required for the product.',
   },
   {
     question: 'What are the penalties for non-compliance with the AI Act?',
@@ -33,9 +39,12 @@ const FAQ_ITEMS = [
       'Penalties scale by severity: up to \u20ac35M or 7% of global annual turnover for prohibited AI uses, up to \u20ac15M or 3% for breach of high-risk requirements, and up to \u20ac7.5M or 1% for providing incorrect information to authorities. SMEs benefit from proportionate caps.',
   },
   {
-    question: 'When does the EU AI Act fully apply?',
-    answer:
-      'The Act entered into force in August 2024. Prohibited AI practices became applicable in February 2025; rules on general-purpose AI models from August 2025; high-risk AI system requirements (Annex III) apply by August 2026; full applicability across all categories is reached by August 2027.',
+    question: 'When do the high-risk AI requirements apply?',
+    answer: `Under Regulation (EU) 2026/1744, the dates are ${ANNEX_III} for Annex III systems under Article 6(2) and ${ANNEX_I} for Annex I systems under Article 6(1). Article 113(c) covers Chapter III, Sections 1 to 3, except Article 6(5).`,
+  },
+  {
+    question: 'Does the general application date of 2 August 2026 still matter?',
+    answer: 'Yes. The general date remains 2 August 2026. Other obligations have their own dates. Check the rules on prohibited practices and transparency separately, even if your high-risk requirements start later.',
   },
   {
     question: 'How can On Time Technology help with EU AI Act compliance?',
@@ -61,11 +70,12 @@ const REQ_SECTIONS = [
 ];
 
 const TIMELINE = [
-  { date: 'Aug 2024', label: 'AI Act enters into force' },
-  { date: 'Feb 2025', label: 'Prohibited practices apply' },
-  { date: 'Aug 2025', label: 'Rules on GPAI models apply' },
-  { date: 'Aug 2026', label: 'High-risk requirements apply' },
-  { date: 'Aug 2027', label: 'Full applicability \u2014 all provisions in force' },
+  { date: '1 August 2024', label: 'The EU AI Act enters into force.' },
+  { date: '2 February 2025', label: 'Chapters I and II begin to apply, including the original prohibitions.' },
+  { date: '2 August 2025', label: 'Rules for general-purpose AI models begin to apply, subject to transitional provisions.' },
+  { date: '2 August 2026', label: 'General application date. Specific provisions follow their own timetable.' },
+  { date: ANNEX_III, label: 'Annex III · High-risk uses under Article 6(2), such as screening job applications.' },
+  { date: ANNEX_I, label: 'Annex I · High-risk products and safety components qualifying under Article 6(1).' },
 ];
 
 export default function AIActComplianceScreen() {
@@ -78,7 +88,7 @@ export default function AIActComplianceScreen() {
     <PageShell>
       <PageSEO
         title="EU AI Act Compliance Guide 2026 — Checklist for Developers & Startups"
-        description="Comprehensive 2026 guide to EU AI Act compliance for software developers, startups and SMEs in Ireland and the EU. Risk categories, high-risk system requirements, timeline, penalties and a practical compliance checklist by On Time Technology."
+        description={SUMMARY}
         canonical="https://www.ott4future.com/ai-act-compliance"
         keywords="EU AI Act compliance, checklist AI Act per sviluppatori, high-risk AI system requirements Irlanda, EU AI Act 2026, AI Act per startup, conformità EU AI Act, AI Act timeline, AI Act penalties"
         schema={[
@@ -91,11 +101,12 @@ export default function AIActComplianceScreen() {
             '@context': 'https://schema.org',
             '@type': 'TechArticle',
             headline: 'EU AI Act Compliance Guide 2026 — for Developers, Startups & SMEs',
-            description: 'Complete EU AI Act compliance guide: risk tiers, high-risk requirements, timeline, penalties and a practical checklist for software teams.',
+            description: SUMMARY,
+            citation: AMENDMENT,
             url: 'https://www.ott4future.com/ai-act-compliance',
             inLanguage: 'en-GB',
             datePublished: '2026-02-15',
-            dateModified: '2026-02-15',
+            dateModified: '2026-12-22',
             author: { '@type': 'Organization', name: 'On Time Technology Ltd' },
             publisher: {
               '@type': 'Organization',
@@ -128,9 +139,19 @@ export default function AIActComplianceScreen() {
           </GradientText>
         </Text>
         <Text style={styles.subtitle}>
-          A practical 2026 guide to the EU Artificial Intelligence Act — written for engineering teams, product
-          managers and founders shipping AI systems in Ireland and the wider European Union. Risk categories,
-          high-risk requirements, timeline, penalties and a downloadable compliance checklist.
+          Which date applies to your AI system? Start with its intended use and check whether it falls under EU product safety legislation.
+        </Text>
+        <View style={[styles.dates, !isDesktop && { flexDirection: 'column' }]}>
+          {TIMELINE.slice(-2).map((item, index) => (
+            <View key={item.date} style={[styles.dateCard, isDesktop && { flex: 1 }]}>
+              <Text style={styles.timelineDate}>{index === 0 ? 'ANNEX III  ·  ARTICLE 6(2)' : 'ANNEX I  ·  ARTICLE 6(1)'}</Text>
+              <Text style={styles.dateValue}>{item.date}</Text>
+              <Text style={styles.dateHint}>{index === 0 ? 'High-risk uses listed in Annex III' : 'Qualifying products and safety components'}</Text>
+            </View>
+          ))}
+        </View>
+        <Text style={styles.note}>
+          High-risk requirements under Regulation (EU) 2026/1744 · Updated 22 December 2026
         </Text>
 
         <View style={styles.ctaRow}>
@@ -173,7 +194,7 @@ export default function AIActComplianceScreen() {
         <Para>
           The <Bold>EU Artificial Intelligence Act</Bold> (Regulation (EU) 2024/1689) is the first comprehensive
           legal framework for artificial intelligence in the world. It entered into force in <Bold>August 2024</Bold>
-          {' '}and applies progressively until <Bold>August 2027</Bold>. The Act establishes a risk-based approach to AI
+          {' '}and applies in stages. Regulation (EU) 2026/1744 revised the dates for high-risk systems. The Act establishes a risk-based approach to AI
           governance, balancing innovation with the protection of fundamental rights, health, safety and democracy.
         </Para>
         <Para>
@@ -209,12 +230,15 @@ export default function AIActComplianceScreen() {
       </Section>
 
       {/* 3. HIGH-RISK REQUIREMENTS */}
-      <Section title="3. Requirements for high-risk AI systems" subtitle="What you must demonstrate before placing the system on the market.">
+      <Section title="3. Requirements for high-risk AI systems" subtitle="Two routes to high-risk classification.">
         <Para>
-          If your AI system falls under <Bold>Annex III</Bold> (e.g. biometrics, employment, education,
-          critical infrastructure, justice, migration) or operates as a safety component of a regulated product,
-          it is classified as <Bold>high-risk</Bold>. Before placing it on the market, you must implement a
-          full conformity-assessment process and meet the following six requirement areas.
+          <Bold>Annex III · Intended use.</Bold> Check the specific use listed in Annex III. For example, a tool that ranks job applicants can fall under Article 6(2). Assess the exceptions in Article 6(3) and document any decision to rely on them. An Annex III system that profiles individuals remains high-risk.
+        </Para>
+        <Para>
+          <Bold>Annex I · Product safety.</Bold> Article 6(1) requires both a product covered by Annex I legislation and a mandatory third-party conformity assessment for that product. The AI must itself be the product or serve as its safety component. For Section B products, check the sector-specific rules under Article 2(2).
+        </Para>
+        <Para>
+          Identify your role before assigning work. Providers plan the applicable conformity assessment. Deployers should check the operating instructions, oversight arrangements and monitoring duties.
         </Para>
         <View style={[styles.reqGrid, !isDesktop && styles.reqGridMobile]}>
           {REQ_SECTIONS.map((r) => (
@@ -228,11 +252,9 @@ export default function AIActComplianceScreen() {
       </Section>
 
       {/* 4. TIMELINE */}
-      <Section title="4. Compliance timeline" subtitle="What kicks in, and when.">
+      <Section title="4. Compliance timeline" Key dates under the amended EU AI Act.>
         <Para>
-          The AI Act applies progressively through 2027. Use this timeline to plan your roadmap. Note that the
-          <Bold> prohibited practices </Bold>
-          have already been enforceable since February 2025 — do not assume you still have time on those.
+          Regulation (EU) 2026/1744 amended Article 113(c) of the AI Act. The two high-risk dates below cover Chapter III, Sections 1 to 3, except Article 6(5). For systems already on the market or in service, check the transitional rules in Article 111.
         </Para>
         <View style={styles.timeline}>
           {TIMELINE.map((t, idx) => (
@@ -246,6 +268,9 @@ export default function AIActComplianceScreen() {
             </View>
           ))}
         </View>
+        <NavigationLink href={AMENDMENT} style={{ paddingVertical: 12 }}>
+          <Text style={styles.source}>Read Regulation (EU) 2026/1744 on EUR-Lex ↗</Text>
+        </NavigationLink>
       </Section>
 
       {/* 5. PENALTIES */}
@@ -267,7 +292,7 @@ export default function AIActComplianceScreen() {
         <View style={styles.checklist}>
           {[
             'Inventory every AI system, model or third-party API your product uses.',
-            'Classify each system against the four AI Act risk tiers.',
+            'Record the classification, applicable annex, legal basis and start date for each system.',
             'For high-risk systems, set up a written risk-management process.',
             'Document the training, validation and test datasets (with bias examination).',
             'Implement automated logging of system events for traceability.',
@@ -375,6 +400,12 @@ const styles = StyleSheet.create({
   title: { color: colors.text, fontSize: 56, lineHeight: 64, fontWeight: '900', letterSpacing: -1.5 },
   titleMobile: { fontSize: 34, lineHeight: 40, letterSpacing: -0.8 },
   titleGrad: { fontSize: 56, lineHeight: 64, fontWeight: '900', letterSpacing: -1.5 } as any,
+  dates: { flexDirection: 'row', gap: 14, marginTop: 22, maxWidth: 820 },
+  dateCard: { padding: 18, borderRadius: 16, borderWidth: 1, borderColor: '#294662', backgroundColor: '#0D192D' },
+  dateValue: { color: colors.text, fontSize: 23, lineHeight: 30, fontWeight: '800', marginVertical: 6 },
+  dateHint: { color: '#CBD5E1', fontSize: 15, lineHeight: 22 },
+  note: { color: colors.textMuted, fontSize: 14, lineHeight: 21, marginTop: 12 },
+  source: { color: colors.cyan, fontWeight: '600', fontSize: 16, lineHeight: 23 },
   subtitle: { color: colors.textMuted, fontSize: 17, lineHeight: 28, marginTop: 18, maxWidth: 820 },
   ctaRow: { flexDirection: 'row', gap: 12, flexWrap: 'wrap', marginTop: 24 },
   primaryBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#3B82F6', paddingHorizontal: 22, paddingVertical: 13, borderRadius: radii.pill },
