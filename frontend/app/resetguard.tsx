@@ -13,10 +13,14 @@ import { colors, radii, space } from '../src/theme/tokens';
 import useViewportWidth from '../src/hooks/useViewportWidth';
 
 const FEATURES = [
-  { icon: 'shield-checkmark-outline', title: 'Secure access', body: 'Protect access to the app and its settings with a PIN and supported biometric authentication.' },
-  { icon: 'flash-outline', title: 'Quick activation', body: 'Prepare your preferred emergency activation method for a compatible device.' },
-  { icon: 'phone-portrait-outline', title: 'Guided setup', body: 'Follow a clear setup flow to configure the app and prepare the required device-management connection.' },
-  { icon: 'apps-outline', title: 'Android & iOS', body: 'In development for both Android and iOS, with activation options tailored to each operating system.' },
+  { icon: 'phone-portrait-outline', title: '01  Connect your iPhone', body: 'Use a phone you own and use yourself. Review the mobile device management (MDM) permissions, then install the profile from your invitation. It gives the management service permission to erase your phone remotely.' },
+  { icon: 'shield-checkmark-outline', title: '02  Secure the app', body: 'Return to ResetGuard to verify the connection and set an access PIN. You can also enable biometrics on supported devices. The access PIN opens the app and protects its settings.' },
+  { icon: 'options-outline', title: '03  Choose one mode', body: 'Select Emergency code or Triple tap. Choosing one turns the other off. Add the shield to the Lock Screen, check the permissions for your chosen mode and confirm that protection is active.' },
+] as const;
+
+const MODES = [
+  { icon: 'keypad-outline', title: 'Emergency code', body: 'Use this mode if you want to confirm a request with a separate code. Enable Lock Screen notifications, then press and hold the shield to bring up the prompt. Entering your emergency code requests a real reset. Choose a code different from your app PIN.' },
+  { icon: 'finger-print-outline', title: 'Triple tap', body: 'Use this mode when you need to act without typing. Three taps on the Lock Screen shield within five seconds request a reset without a PIN. Anyone with physical access to the configured control could trigger it. Practise only in Simulation.' },
 ] as const;
 
 function TapDemo() {
@@ -122,12 +126,12 @@ export default function ResetGuardScreen() {
           </View>
           <Text role="heading" aria-level={1} style={[styles.title, !desktop && styles.titleMobile]}>{project.name}</Text>
           <Text style={[styles.headline, !desktop && styles.headlineMobile]}>Emergency reset for your phone</Text>
-          <Text style={styles.description}>Choose how to request a factory reset before you need it. ResetGuard guides you through device enrolment and lets you practise the gesture safely.</Text>
+          <Text style={styles.description}>ResetGuard lets you request a factory reset from the Lock Screen of a configured iPhone. If you need to protect sensitive information while the phone is still in your hands, you can use the shield without navigating through Settings.</Text>
           <View style={styles.platforms}>
             <View style={styles.platform}><Ionicons name="logo-android" size={19} color={colors.cyan} /><Text style={styles.platformText}>Android</Text></View>
             <View style={styles.platform}><Ionicons name="logo-apple" size={19} color={colors.text} /><Text style={styles.platformText}>iOS</Text></View>
           </View>
-          <Text style={styles.launchCopy}>In development for Android and iOS. Launch details will be announced here.</Text>
+          <Text style={styles.launchCopy}>The controls shown here are for iPhone. Android controls may differ.</Text>
           <View style={styles.actions}>
             {project.promotion ? (
             <TouchableOpacity onPress={showReservation} style={styles.primaryButton} accessibilityRole="button">
@@ -190,11 +194,11 @@ export default function ResetGuardScreen() {
 
       )}
       <View style={styles.featuresSection}>
-        <Text style={styles.eyebrow}>DESIGNED FOR PEACE OF MIND</Text>
-        <Text role="heading" aria-level={2} style={styles.sectionTitle}>Simple controls. A prepared device.</Text>
+        <Text style={styles.eyebrow}>ACTIVATION MODES</Text>
+        <Text role="heading" aria-level={2} style={styles.sectionTitle}>Code or gesture?</Text>
         <View style={[styles.features, !desktop && styles.featuresMobile]}>
-          {FEATURES.map((feature) => (
-            <View key={feature.title} style={styles.feature}>
+          {MODES.map((feature) => (
+            <View key={feature.title} style={[styles.feature, !desktop && { flexBasis: 'auto' }]}>
               <LinearGradient colors={['rgba(34,211,238,0.12)', 'rgba(59,130,246,0.03)']} style={StyleSheet.absoluteFill} />
               <Ionicons name={feature.icon} size={26} color={colors.cyan} />
               <Text role="heading" aria-level={3} style={styles.featureTitle}>{feature.title}</Text>
@@ -202,7 +206,36 @@ export default function ResetGuardScreen() {
             </View>
           ))}
         </View>
-        <Text style={styles.compatibility}>Emergency reset requires a compatible device and the required device-management enrolment. Available activation methods depend on the operating system and device configuration.</Text>
+      </View>
+
+      <View style={styles.featuresSection}>
+        <Text style={styles.eyebrow}>BEFORE AN EMERGENCY</Text>
+        <Text role="heading" aria-level={2} style={styles.sectionTitle}>Set up protection on your iPhone</Text>
+        <View style={[styles.features, !desktop && styles.featuresMobile]}>
+          {FEATURES.map(item => (
+            <View key={item.title} style={[styles.feature, !desktop && { flexBasis: 'auto' }]}>
+              <Ionicons name={item.icon} size={26} color={colors.cyan} />
+              <Text role="heading" aria-level={3} style={styles.featureTitle}>{item.title}</Text>
+              <Text style={styles.featureBody}>{item.body}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.featuresSection}>
+        <Text style={styles.eyebrow}>AFTER ACTIVATION</Text>
+        <Text role="heading" aria-level={2} style={styles.sectionTitle}>What happens to my data?</Text>
+        <View style={[styles.features, !desktop && styles.featuresMobile]}>
+          <View style={[styles.feature, !desktop && { flexBasis: 'auto' }]}>
+            <Text role="heading" aria-level={3} style={styles.featureTitle}>How does the request reach my phone?</Text>
+            <Text style={styles.featureBody}>ResetGuard checks the device connection and permissions. If the checks pass and live erasure is enabled, the server sends the request to the management service. A phone that is offline may receive the command later. An accepted request alone does not confirm erasure.</Text>
+          </View>
+          <View style={[styles.feature, !desktop && { flexBasis: 'auto' }]}>
+            <Text role="heading" aria-level={3} style={styles.featureTitle}>Can I recover my files?</Text>
+            <Text style={styles.featureBody}>A factory reset can permanently erase apps, photos, messages and other data stored on your phone. Separate cloud backups remain in place. Before enabling protection, check that you have a current backup and can access it from another device.</Text>
+          </View>
+        </View>
+        <Text style={styles.compatibility}>For adults using a compatible personal device. Available controls depend on your operating system and configuration. Never use a real emergency code to test protection.</Text>
         <NavigationLink href="/resetguard-privacy-policy" style={styles.privacyLink}>
           <Text style={styles.privacyText}>ResetGuard app privacy policy</Text>
         </NavigationLink>
@@ -270,7 +303,7 @@ const styles = StyleSheet.create({
   sectionTitle: { color: colors.text, fontSize: 30, lineHeight: 39, fontWeight: '800', letterSpacing: -0.5, marginTop: 10, marginBottom: 24 },
   features: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
   featuresMobile: { flexDirection: 'column' },
-  feature: { flex: 1, minWidth: 220, padding: 22, gap: 12, borderWidth: 1, borderColor: colors.border, borderRadius: radii.lg, overflow: 'hidden', backgroundColor: colors.bgCard },
+  feature: { flexGrow: 1, flexShrink: 1, flexBasis: 240, minWidth: 0, padding: 22, gap: 12, borderWidth: 1, borderColor: colors.border, borderRadius: radii.lg, overflow: 'hidden', backgroundColor: colors.bgCard },
   featureTitle: { color: colors.text, fontSize: 18, fontWeight: '800', lineHeight: 25 },
   featureBody: { color: colors.textMuted, fontSize: 14, lineHeight: 23 },
   compatibility: { color: colors.textMuted, fontSize: 13, lineHeight: 22, maxWidth: 850, marginTop: 26 },
