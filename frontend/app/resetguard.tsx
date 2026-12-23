@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -19,8 +19,52 @@ const FEATURES = [
   { icon: 'apps-outline', title: 'Android & iOS', body: 'In development for both Android and iOS, with activation options tailored to each operating system.' },
 ] as const;
 
+function TapDemo() {
+  const [step, setStep] = useState(0);
+  const started = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clear = () => {
+    if (timer.current !== null) clearTimeout(timer.current);
+    timer.current = null;
+  };
+  useEffect(() => () => clear(), []);
+
+  const tap = () => {
+    const now = Date.now();
+    if (step === 3) {
+      setStep(0);
+    } else if (step < 1 || now - started.current >= 5000) {
+      clear();
+      started.current = now;
+      setStep(1);
+      timer.current = setTimeout(() => setStep(-1), 5000);
+    } else {
+      if (step === 2) clear();
+      setStep(step + 1);
+    }
+  };
+
+  return (
+    <View style={styles.demo}>
+      <Text style={styles.eyebrow}>SIMULATION ONLY</Text>
+      <Text style={styles.demoText}>Tap the button three times within five seconds. This demo runs in your browser and cannot erase any data.</Text>
+      <View style={styles.progress}>
+        {[1, 2, 3].map(n => <View key={n} style={[styles.segment, step >= n && styles.lit]} />)}
+      </View>
+      <TouchableOpacity onPress={tap} accessibilityRole="button" style={styles.tapButton}>
+        <Ionicons name={step === 3 ? 'refresh' : 'finger-print-outline'} size={22} color="#fff" />
+        <Text style={styles.primaryText}>{step === 3 ? 'Reset demo' : step === 2 ? 'Third tap' : step === 1 ? 'Second tap' : 'First tap'}</Text>
+      </TouchableOpacity>
+      <Text accessibilityLiveRegion="polite" style={styles.feedback}>
+        {step === 3 ? 'Complete. No data was erased.' : step < 0 ? 'Time expired. Try again.' : step === 0 ? 'Ready when you are.' : step + ' of 3 taps'}
+      </Text>
+    </View>
+  );
+}
+
 export default function ResetGuardScreen() {
   const desktop = useViewportWidth() >= 900;
+  const demoRef = useRef<View>(null);
   const reservationRef = useRef<View>(null);
   const showReservation = () => {
     const element = reservationRef.current as unknown as HTMLElement | null;
@@ -31,7 +75,7 @@ export default function ResetGuardScreen() {
     <PageShell>
       <PageSEO
         title={`ResetGuard — Android & iOS Security App | ${project.status}`}
-        description={`${project.description} Reserve now to receive a personal code for 40% off the list price.`}
+        description={project.promotion ? `${project.description} Reserve now to receive a personal code for 40% off the list price.` : project.description}
         canonical={project.url}
         ogImage={project.socialImage.url}
         ogImageWidth={project.socialImage.width}
@@ -65,7 +109,7 @@ export default function ResetGuardScreen() {
       </View>
 
       <View style={[styles.hero, desktop && styles.heroDesktop]}>
-        <View style={styles.heroCopy}>
+        <View style={[styles.heroCopy, desktop && { flex: 1 }]}>
           <View style={styles.brandRow}>
             <Image source={{ uri: project.logo }} style={styles.logo} resizeMode="contain" accessibilityLabel="ResetGuard app icon" />
             <View style={styles.brandMeta}>
@@ -77,41 +121,61 @@ export default function ResetGuardScreen() {
             </View>
           </View>
           <Text role="heading" aria-level={1} style={[styles.title, !desktop && styles.titleMobile]}>{project.name}</Text>
-          <Text role="heading" aria-level={2} style={[styles.headline, !desktop && styles.headlineMobile]}>
-            Emergency protection.{ '\n' }Within reach.
-          </Text>
-          <Text style={styles.description}>{project.description}</Text>
-          <Text style={styles.purpose}>Built for emergencies when protecting the information on your phone becomes the priority. A factory reset erases data on the device; ResetGuard brings preparation, secure access and your chosen activation method into one app.</Text>
+          <Text style={[styles.headline, !desktop && styles.headlineMobile]}>Emergency reset for your phone</Text>
+          <Text style={styles.description}>Choose how to request a factory reset before you need it. ResetGuard guides you through device enrolment and lets you practise the gesture safely.</Text>
           <View style={styles.platforms}>
             <View style={styles.platform}><Ionicons name="logo-android" size={19} color={colors.cyan} /><Text style={styles.platformText}>Android</Text></View>
             <View style={styles.platform}><Ionicons name="logo-apple" size={19} color={colors.text} /><Text style={styles.platformText}>iOS</Text></View>
           </View>
           <Text style={styles.launchCopy}>In development for Android and iOS. Launch details will be announced here.</Text>
           <View style={styles.actions}>
+            {project.promotion ? (
             <TouchableOpacity onPress={showReservation} style={styles.primaryButton} accessibilityRole="button">
               <Text style={styles.primaryText}>Reserve &amp; save 40%</Text>
               <Ionicons name="arrow-forward" size={16} color="#fff" />
             </TouchableOpacity>
+            ) : (
+              <TouchableOpacity accessibilityRole="button" style={styles.primaryButton} onPress={() => (demoRef.current as unknown as HTMLElement | null)?.scrollIntoView?.({ block: 'start' })}>
+                <Ionicons name="finger-print-outline" size={20} color="#fff" />
+                <Text style={styles.primaryText}>Try Triple tap</Text>
+              </TouchableOpacity>
+            )}
             <NavigationLink href="/special-projects" style={styles.secondaryButton}>
               <Text style={styles.secondaryText}>Explore our projects</Text>
             </NavigationLink>
           </View>
         </View>
 
+        <View style={[styles.art, desktop && { flex: 1.16 }]}>
+          <Image source={{ uri: project.premium }} resizeMode="contain" style={styles.premium} accessibilityLabel="ResetGuard Premium shield" />
+        </View>
+      </View>
+
+      <View style={styles.featuresSection}>
+        <View ref={demoRef} nativeID="triple-tap" style={[styles.walkthrough, desktop && styles.wideWalkthrough]}>
+          <LinearGradient colors={['#101F44', '#081125', '#080D1C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+          <View style={[styles.instructions, desktop && { flex: 1 }]}>
+            <Text style={styles.eyebrow}>INSIDE THE APP  ·  iPHONE</Text>
+            <Text role="heading" aria-level={2} style={styles.sectionTitle}>Three taps. Five seconds.</Text>
+            <TapDemo />
+            <Text style={styles.warning}>On a configured iPhone, three taps on the Lock Screen shield in Triple tap mode request permanent erasure without a PIN. Only practise in Simulation.</Text>
+          </View>
         <View style={styles.previewColumn}>
-          <Text style={styles.previewLabel}>INSIDE THE APP</Text>
+          <Text style={styles.previewLabel}>TRIPLE TAP  ·  SIMULATION</Text>
           <View style={styles.phoneFrame}>
             <Image
-              source={{ uri: project.screenshot }}
-              accessibilityLabel="Screenshot of the ResetGuard mobile app"
+              source={{ uri: project.tripleTap }}
+              accessibilityLabel="ResetGuard on iPhone showing the Triple tap practice screen"
               resizeMode="contain"
               style={styles.screenshot}
             />
           </View>
-          <Text style={styles.caption}>Development build · Interface preview</Text>
+          <Text style={styles.caption}>ResetGuard for iOS · App preview</Text>
         </View>
       </View>
 
+      </View>
+      {project.promotion && (
       <View ref={reservationRef} nativeID="reserve" style={styles.reservationSection}>
         <View style={[styles.reservationCard, desktop && styles.reservationDesktop]}>
           <View style={[styles.offerCopy, desktop && styles.offerColumn]}>
@@ -124,6 +188,7 @@ export default function ResetGuardScreen() {
         </View>
       </View>
 
+      )}
       <View style={styles.featuresSection}>
         <Text style={styles.eyebrow}>DESIGNED FOR PEACE OF MIND</Text>
         <Text role="heading" aria-level={2} style={styles.sectionTitle}>Simple controls. A prepared device.</Text>
@@ -152,8 +217,8 @@ const styles = StyleSheet.create({
   backLink: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', paddingVertical: 10 },
   backText: { color: colors.text, fontSize: 13, fontWeight: '600' },
   hero: { maxWidth: 1180, width: '100%', marginHorizontal: 'auto', paddingHorizontal: space.lg, paddingTop: space.xl, paddingBottom: space.xxxl, gap: 48 },
-  heroDesktop: { flexDirection: 'row', alignItems: 'center', gap: 72 },
-  heroCopy: { flex: 1, minWidth: 0 },
+  heroDesktop: { flexDirection: 'row', alignItems: 'center', gap: 40 },
+  heroCopy: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 16, marginBottom: 24 },
   logo: { width: 72, height: 72, borderRadius: 18 },
   brandMeta: { gap: 10 },
@@ -176,10 +241,23 @@ const styles = StyleSheet.create({
   primaryText: { color: '#fff', fontSize: 14, fontWeight: '700' },
   secondaryButton: { justifyContent: 'center', borderRadius: radii.pill, borderWidth: 1, borderColor: colors.borderStrong, paddingHorizontal: 18, paddingVertical: 12 },
   secondaryText: { color: colors.text, fontSize: 14, fontWeight: '600' },
+  art: { width: '100%', overflow: 'hidden', borderRadius: 22, borderWidth: 1, borderColor: '#1C3763', backgroundColor: '#01040C' },
+  premium: { aspectRatio: 16 / 9, width: '100%' },
+  walkthrough: { padding: 18, gap: 30, overflow: 'hidden', borderRadius: 24, borderWidth: 1, borderColor: '#244576', ...({ scrollMarginTop: 105 } as any) },
+  wideWalkthrough: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly', padding: 36, gap: 52 },
+  instructions: { maxWidth: 480, width: '100%', alignSelf: 'center' },
+  demo: { padding: 18, borderRadius: 20, backgroundColor: '#0A1733', borderColor: '#304C7A', borderWidth: 1 },
+  demoText: { color: '#E1EAFC', fontSize: 16, lineHeight: 24, marginTop: 10 },
+  progress: { flexDirection: 'row', gap: 8, marginVertical: 20 },
+  segment: { flex: 1, height: 5, borderRadius: 8, backgroundColor: '#2C4268' },
+  lit: { backgroundColor: '#44ECA1' },
+  tapButton: { backgroundColor: '#254FF4', borderRadius: 30, minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  feedback: { color: '#8EECCA', fontSize: 14, marginTop: 12, textAlign: 'center' },
+  warning: { color: '#FFDBB0', fontSize: 14, lineHeight: 22, marginTop: 20 },
   previewColumn: { alignItems: 'center', alignSelf: 'center', gap: 14, width: '100%', maxWidth: 320 },
   previewLabel: { color: colors.cyan, fontSize: 10, fontWeight: '800', letterSpacing: 2 },
-  phoneFrame: { width: '100%', maxWidth: 290, borderRadius: 32, borderWidth: 1, borderColor: 'rgba(125,220,255,0.25)', padding: 7, backgroundColor: '#020817', overflow: 'hidden' },
-  screenshot: { width: '100%', aspectRatio: 942 / 2048, borderRadius: 25 },
+  phoneFrame: { width: '100%', maxWidth: 258, borderRadius: 32, borderWidth: 1, borderColor: 'rgba(125,220,255,0.25)', padding: 7, backgroundColor: '#020817', overflow: 'hidden' },
+  screenshot: { width: '100%', aspectRatio: 1206 / 2622, borderRadius: 25 },
   caption: { color: colors.textDim, fontSize: 12, textAlign: 'center', lineHeight: 19 },
   reservationSection: { maxWidth: 1180, width: '100%', marginHorizontal: 'auto', paddingHorizontal: space.lg, paddingBottom: space.xxxl },
   reservationCard: { borderWidth: 1, borderColor: 'rgba(34,211,238,0.25)', backgroundColor: 'rgba(11,24,50,0.85)', borderRadius: radii.lg, padding: 24, gap: 32 },

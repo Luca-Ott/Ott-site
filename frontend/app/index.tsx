@@ -440,18 +440,26 @@ export default function HomeScreen() {
                 onPress={() => router.push('/freety')}
                 isDesktop={isDesktop}
               />
-              <ProjectCard
-                title={RESETGUARD_PROJECT.name}
+              <NavigationLink
                 href={RESETGUARD_PROJECT.route}
-                logo={{ uri: RESETGUARD_PROJECT.logo }}
-                logoVariant="icon"
-                category={`${RESETGUARD_PROJECT.category} · ANDROID & IOS`}
-                tagline={RESETGUARD_PROJECT.tagline}
-                gradient={['#071B4D', '#15498D']}
-                status={RESETGUARD_PROJECT.status}
-                onPress={() => router.push(RESETGUARD_PROJECT.route)}
-                isDesktop={isDesktop}
-              />
+                accessibilityLabel="Discover ResetGuard"
+                style={[styles.projectCard, styles.guardCard, !isDesktop && styles.projectCardMobile]}
+              >
+                <Image source={{ uri: RESETGUARD_PROJECT.premium }} style={styles.guardArt} resizeMode="cover" accessibilityLabel="ResetGuard Premium shield" />
+                <View style={styles.guardBody}>
+                  <View style={styles.guardTop}>
+                    <Text style={styles.guardLabel}>iOS  /  ANDROID</Text>
+                    <Text style={styles.guardStatus}>{RESETGUARD_PROJECT.status}</Text>
+                  </View>
+                  <Text style={styles.guardTitle}>ResetGuard</Text>
+                  <Text style={styles.projectTagline}>{RESETGUARD_PROJECT.promotion ? RESETGUARD_PROJECT.tagline : 'Emergency reset for your phone. Practise Triple tap in a safe simulation.'}</Text>
+                  <View style={styles.guardCta}>
+                    <Ionicons name="finger-print-outline" size={19} color="#7CDAFF" />
+                    <Text style={styles.guardLink}>Explore ResetGuard</Text>
+                    <Ionicons name="arrow-forward" size={16} color="#7CDAFF" />
+                  </View>
+                </View>
+              </NavigationLink>
               <ProjectCard
                 title="Cyber Security"
                 href="/research-development"
@@ -890,6 +898,15 @@ const styles = StyleSheet.create({
   // PROJECTS
   projectsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 20 },
   projectsGridMobile: { flexDirection: 'column' },
+  guardCard: { backgroundColor: '#071021', borderColor: '#2A5082' },
+  guardArt: { width: '100%', height: 148, backgroundColor: '#010510' },
+  guardBody: { flexGrow: 1, padding: 20, paddingTop: 14 },
+  guardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 },
+  guardLabel: { color: '#91CCFF', fontSize: 10, letterSpacing: 1.4, fontWeight: '700' },
+  guardStatus: { color: '#A4F5DF', fontSize: 11, fontWeight: '600', paddingVertical: 4, paddingHorizontal: 9, backgroundColor: '#113338', borderRadius: 16 },
+  guardTitle: { color: '#fff', fontSize: 28, fontWeight: '800', letterSpacing: -0.8, marginVertical: 8 },
+  guardCta: { marginTop: 'auto', flexDirection: 'row', gap: 7, alignItems: 'center' },
+  guardLink: { fontWeight: '700', fontSize: 14, color: '#7CDAFF' },
   projectCard: { flex: 1, minWidth: 280, minHeight: 280, borderRadius: radii.lg, overflow: 'hidden', position: 'relative', borderWidth: 1, borderColor: colors.border, ...(Platform.OS === 'web' ? { transition: 'transform 0.3s ease, box-shadow 0.3s ease' } as any : {}) },
   projectCardMobile: { minHeight: 240, minWidth: 0, width: '100%' },
   projectGradient: { ...StyleSheet.absoluteFillObject, opacity: 0.85 },
