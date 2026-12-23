@@ -443,7 +443,7 @@ export default function HomeScreen() {
               <NavigationLink
                 href={RESETGUARD_PROJECT.route}
                 accessibilityLabel="Discover ResetGuard"
-                style={[styles.projectCard, styles.guardCard, !isDesktop && styles.projectCardMobile]}
+                style={[styles.projectCard, styles.guardCard, !isDesktop && styles.projectCardMobile, !isDesktop && { flex: 0, flexBasis: "auto" }]}
               >
                 <Image source={{ uri: RESETGUARD_PROJECT.premium }} style={styles.guardArt} resizeMode="cover" accessibilityLabel="ResetGuard Premium shield" />
                 <View style={styles.guardBody}>
@@ -899,7 +899,7 @@ const styles = StyleSheet.create({
   projectsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 20 },
   projectsGridMobile: { flexDirection: 'column' },
   guardCard: { backgroundColor: '#071021', borderColor: '#2A5082' },
-  guardArt: { width: '100%', height: 148, backgroundColor: '#010510' },
+  guardArt: { width: '100%', aspectRatio: 3, minHeight: 140, backgroundColor: '#010510' },
   guardBody: { flexGrow: 1, padding: 20, paddingTop: 14 },
   guardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 },
   guardLabel: { color: '#91CCFF', fontSize: 10, letterSpacing: 1.4, fontWeight: '700' },
