@@ -1,3 +1,4 @@
+import campaign from '../src/data/resetguard-campaign.json' with { type: 'json' };
 import { get, put } from '@vercel/blob';
 import { createReservationHandler } from '../server/resetguard-reservations.mjs';
 
@@ -51,4 +52,8 @@ async function send(payload, idempotencyKey) {
   }
 }
 
-export default { fetch: createReservationHandler({ store, send }) };
+export default {
+  fetch: campaign.enabled
+    ? createReservationHandler({ store, send })
+    : () => Response.json({ error: 'Reservations are closed.' }, { status: 410, headers: { 'Cache-Control': 'no-store' } }),
+};
